@@ -1,0 +1,373 @@
+371 numbers in the preprint checked against the results: 367 ok, 4 known wording issues, 0 mismatches, 0 skipped (no Kay et al. data)
+
+ok        Stimuli                      figures excluded of 48: printed 6, computed 6
+ok        Stimuli                      figures used: printed 42, computed 42
+ok        Stimuli                      same and mirror trials per figure and level: printed 1000, computed 1000
+ok        Stimuli                      spatial d', median over figures, s_jit 25: printed 2.90, computed 2.8999
+ok        Stimuli                      visual d', median over figures, s_jit 25: printed 1.06, computed 1.05821
+ok        Stimuli                      spatial d' above visual d' for all figures at s_jit 25 (count): printed 42, computed 42
+ok        Method                       aphantasic participants per experiment: printed 91, computed 91
+ok        Method                       control participants per experiment: printed 107, computed 107
+ok        Method                       figures per participant: printed 12, computed 12
+ok        Method                       trials per participant: printed 96, computed 96
+ok        Method                       simulated experiments: printed 1000, computed 1000
+ok        Method / Results             share of the parameter space with all four signs, s_jit 25: printed 96.9, computed 96.875
+ok        Table 4 / Results            RT difference, all angles: Kay: printed 351, computed 350.64
+ok        Table 4 / Results            RT difference, all angles: model median: printed 549, computed 549.303
+ok        Table 4 / Results            RT difference, all angles: model 2.5%: printed 374, computed 373.589
+ok        Table 4 / Results            RT difference, all angles: model 97.5%: printed 711, computed 711.24
+ok        Table 4 / Results            RT difference, all angles: p: printed .018, computed 0.017982
+ok        Table 4 / Results            RT difference, 100-150: Kay: printed 513, computed 513.389
+ok        Table 4 / Results            RT difference, 100-150: model median: printed 549, computed 549.355
+ok        Table 4 / Results            RT difference, 100-150: model 2.5%: printed 327, computed 326.535
+ok        Table 4 / Results            RT difference, 100-150: model 97.5%: printed 771, computed 771.453
+ok        Table 4 / Results            RT difference, 100-150: p: printed .75, computed 0.745255
+ok        Table 4 / Results            accuracy difference, all angles: Kay: printed .087, computed 0.0868517
+ok        Table 4 / Results            accuracy difference, all angles: model median: printed .109, computed 0.109174
+ok        Table 4 / Results            accuracy difference, all angles: model 2.5%: printed .088, computed 0.088026
+ok        Table 4 / Results            accuracy difference, all angles: model 97.5%: printed .129, computed 0.128831
+ok        Table 4 / Results            accuracy difference, all angles: p: printed .036, computed 0.035964
+ok        Table 4 / Results            accuracy difference, 100-150: Kay: printed .107, computed 0.106563
+ok        Table 4 / Results            accuracy difference, 100-150: model median: printed .145, computed 0.144549
+ok        Table 4 / Results            accuracy difference, 100-150: model 2.5%: printed .117, computed 0.117269
+ok        Table 4 / Results            accuracy difference, 100-150: model 97.5%: printed .172, computed 0.172201
+ok        Table 4 / Results            accuracy difference, 100-150: p: printed .010, computed 0.00999001
+ok        Table 4 / Results            aphantasia r, Spearman: Kay: printed -.33, computed -0.330257
+ok        Table 4 / Results            aphantasia r, Spearman: model median: printed -.25, computed -0.252772
+ok        Table 4 / Results            aphantasia r, Spearman: model 2.5%: printed -.43, computed -0.428997
+ok        Table 4 / Results            aphantasia r, Spearman: model 97.5%: printed -.06, computed -0.0627314
+ok        Table 4 / Results            aphantasia r, Spearman: p: printed .45, computed 0.453546
+ok        Table 4 / Results            controls r, Pearson: Kay: printed +.36, computed 0.364553
+ok        Table 4 / Results            controls r, Pearson: model median: printed +.20, computed 0.204437
+ok        Table 4 / Results            controls r, Pearson: model 2.5%: printed .00, computed 0.0027187
+ok        Table 4 / Results            controls r, Pearson: model 97.5%: printed +.38, computed 0.377227
+ok        Table 4 / Results            controls r, Pearson: p: printed .078, computed 0.0779221
+ok        Table 4 / Results            aphantasia b: Kay: printed -198, computed -197.974
+ok        Table 4 / Results            aphantasia b: model median: printed -201, computed -201.453
+ok        Table 4 / Results            aphantasia b: model 2.5%: printed -369, computed -368.879
+ok        Table 4 / Results            aphantasia b: model 97.5%: printed -50, computed -50.0283
+ok        Table 4 / Results            aphantasia b: p: printed .95, computed 0.947053
+ok        Table 4 / Results            controls b: Kay: printed +307, computed 307.318
+ok        Table 4 / Results            controls b: model median: printed +163, computed 162.801
+ok        Table 4 / Results            controls b: model 2.5%: printed +2, computed 2.26724
+ok        Table 4 / Results            controls b: model 97.5%: printed +309, computed 309.146
+ok        Table 4 / Results            controls b: p: printed .054, computed 0.0539461
+ok        Table 4                      aphantasia Spearman r, comparison stage alone: printed -.72, computed -0.715196
+ok        Table 4                      controls Pearson r, comparison stage alone: printed +.53, computed 0.525167
+ok        Results                      accuracy difference, all angles, Kay (percent): printed 8.7, computed 8.68517
+ok        Results                      accuracy difference, all angles, model (percent): printed 10.9, computed 10.9174
+ok        Results                      the same, 2.5% (percent): printed 8.8, computed 8.8026
+ok        Results                      the same, 97.5% (percent): printed 12.9, computed 12.8831
+ok        Results                      comparison stage alone, aphantasia Spearman 2.5%: printed -0.80, computed -0.802971
+ok        Results                      comparison stage alone, aphantasia Spearman 97.5%: printed -0.60, computed -0.59991
+ok        Results                      comparison stage alone, controls Pearson 2.5%: printed 0.37, computed 0.366193
+ok        Results                      comparison stage alone, controls Pearson 97.5%: printed 0.65, computed 0.646037
+ok        Table 5                      Kay et al.'s rt group F (as they report it): printed 13.5, computed 13.45
+ok        Table 5                      Kay et al.'s rt angle F (as they report it): printed 506.7, computed 506.7
+ok        Table 5                      Kay et al.'s rt interaction F (as they report it): printed 14.6, computed 14.64
+ok        Table 5                      Kay et al.'s acc group F (as they report it): printed 22.8, computed 22.79
+ok        Table 5                      Kay et al.'s acc angle F (as they report it): printed 144.9, computed 144.87
+ok        Table 5                      Kay et al.'s acc interaction F (as they report it): printed 4.9, computed 4.89
+ok        Table 5                      model rt group F, median: printed 39.9, computed 39.9002
+ok        Table 5                      model rt group F, 2.5%: printed 19.0, computed 18.955
+ok        Table 5                      model rt group F, 97.5%: printed 70.7, computed 70.7193
+ok        Table 5                      model rt angle F, median: printed 415, computed 415.093
+ok        Table 5                      model rt angle F, 2.5%: printed 336, computed 335.622
+ok        Table 5                      model rt angle F, 97.5%: printed 502, computed 501.842
+ok        Table 5                      model rt interaction F, median: printed 0.5, computed 0.543425
+ok        Table 5                      model rt interaction F, 2.5%: printed 0.0, computed 0.0429571
+ok        Table 5                      model rt interaction F, 97.5%: printed 4.6, computed 4.55586
+ok        Table 5                      model acc group F, median: printed 111, computed 110.932
+ok        Table 5                      model acc group F, 2.5%: printed 66, computed 65.5868
+ok        Table 5                      model acc group F, 97.5%: printed 178, computed 178.48
+ok        Table 5                      model acc angle F, median: printed 242, computed 242.177
+ok        Table 5                      model acc angle F, 2.5%: printed 201, computed 200.727
+ok        Table 5                      model acc angle F, 97.5%: printed 291, computed 290.933
+ok        Table 5                      model acc interaction F, median: printed 24.9, computed 24.9077
+ok        Table 5                      model acc interaction F, 2.5%: printed 13.6, computed 13.6238
+ok        Table 5                      model acc interaction F, 97.5%: printed 40.5, computed 40.4667
+ok        Table 5                      model rt d at 0 deg, median: printed .79, computed 0.794281
+ok        Table 5                      model rt d at 0 deg, 2.5%: printed .59, computed 0.59393
+ok        Table 5                      model rt d at 0 deg, 97.5%: printed 1.01, computed 1.00977
+ok        Table 5                      model rt d at 50 deg, median: printed .80, computed 0.795923
+ok        Table 5                      model rt d at 50 deg, 2.5%: printed .56, computed 0.563303
+ok        Table 5                      model rt d at 50 deg, 97.5%: printed 1.03, computed 1.02711
+ok        Table 5                      model rt d at 100 deg, median: printed .80, computed 0.796372
+ok        Table 5                      model rt d at 100 deg, 2.5%: printed .51, computed 0.507312
+KNOWN     Table 5                      model rt d at 100 deg, 97.5%: printed 1.10, computed 1.09477   [rounded twice: the report gives 1.095 (from 1.0948), printed as 1.10; once, 1.09]
+ok        Table 5                      model rt d at 150 deg, median: printed .80, computed 0.797655
+ok        Table 5                      model rt d at 150 deg, 2.5%: printed .42, computed 0.424088
+ok        Table 5                      model rt d at 150 deg, 97.5%: printed 1.17, computed 1.16949
+ok        Table 5                      model acc d at 0 deg, median: printed .62, computed 0.615506
+ok        Table 5                      model acc d at 0 deg, 2.5%: printed .46, computed 0.463057
+ok        Table 5                      model acc d at 0 deg, 97.5%: printed .77, computed 0.772808
+ok        Table 5                      model acc d at 50 deg, median: printed 1.00, computed 0.996456
+KNOWN     Table 5                      model acc d at 50 deg, 2.5%: printed .75, computed 0.744708   [rounded twice: the report gives 0.745 (from 0.7447), printed as .75; once, .74]
+ok        Table 5                      model acc d at 50 deg, 97.5%: printed 1.28, computed 1.28384
+ok        Table 5                      model acc d at 100 deg, median: printed 1.39, computed 1.38565
+ok        Table 5                      model acc d at 100 deg, 2.5%: printed 1.04, computed 1.03807
+ok        Table 5                      model acc d at 100 deg, 97.5%: printed 1.75, computed 1.75025
+ok        Table 5                      model acc d at 150 deg, median: printed 1.77, computed 1.77085
+ok        Table 5                      model acc d at 150 deg, 2.5%: printed 1.34, computed 1.33623
+ok        Table 5                      model acc d at 150 deg, 97.5%: printed 2.22, computed 2.22387
+ok        Table 5                      Kay et al.'s rt d at 0 deg: printed .22, computed 0.22
+ok        Table 5                      Kay et al.'s rt d at 50 deg: printed .29, computed 0.29
+ok        Table 5                      Kay et al.'s rt d at 100 deg: printed .62, computed 0.62
+ok        Table 5                      Kay et al.'s rt d at 150 deg: printed .77, computed 0.77
+ok        Table 5                      Kay et al.'s acc d at 0 deg: printed .32, computed 0.32
+ok        Table 5                      Kay et al.'s acc d at 50 deg: printed .58, computed 0.58
+ok        Table 5                      Kay et al.'s acc d at 100 deg: printed .72, computed 0.72
+ok        Table 5                      Kay et al.'s acc d at 150 deg: printed .71, computed 0.71
+ok        Table 5                      same conclusion: rt_group: printed 100, computed 100
+ok        Table 5                      same conclusion: rt_angle: printed 100, computed 100
+ok        Table 5                      same conclusion: rt_interaction: printed 5, computed 5
+ok        Table 5                      same conclusion: rt_at_0: printed <1, computed 0.1
+ok        Table 5                      same conclusion: rt_at_50: printed <1, computed 0.2
+ok        Table 5                      same conclusion: rt_at_100: printed 99, computed 98.8
+ok        Table 5                      same conclusion: rt_at_150: printed 96, computed 96.3
+ok        Table 5                      same conclusion: acc_group: printed 100, computed 100
+ok        Table 5                      same conclusion: acc_angle: printed 100, computed 100
+ok        Table 5                      same conclusion: acc_interaction: printed 100, computed 100
+ok        Table 5                      same conclusion: acc_at_0: printed 2, computed 2
+ok        Table 5                      same conclusion: acc_at_50: printed 100, computed 100
+ok        Table 5                      same conclusion: acc_at_100: printed 100, computed 100
+ok        Table 5                      same conclusion: acc_at_150: printed 100, computed 100
+ok        Results                      Kay et al.'s conclusions reproduced in at least 96% of the experiments (count): printed 10, computed 10
+KNOWN     Results                      RT interaction: share of experiments significant ('only 5% ... are significant'): printed 5, computed 10.1   [10% of the experiments show a significant interaction; 5% show it in Kay et al.'s direction (Table 5's 'same conclusion' column, which is right)]
+ok        Table 5 / Results            detected: aphantasia, alpha .0125: printed 47, computed 46.6
+ok        Table 5 / Results            detected: controls, alpha .0125: printed 34, computed 34.1
+ok        Table 5 / Results            detected: both, alpha .0125: printed 16, computed 16.1
+ok        Results                      detected: aphantasia, alpha .05: printed 70, computed 69.8
+ok        Results                      detected: controls, alpha .05: printed 55, computed 55.1
+ok        Results                      detected: both, alpha .05: printed 39, computed 39
+ok        Table 5 / Results            replications from Kay et al.'s participants: aphantasia, alpha .0125: printed 74, computed 73.72
+ok        Results                      the same: controls: printed 92, computed 92.18
+ok        Table 5 / Results            the same: both: printed 68, computed 67.92
+ok        Results                      the same at alpha .05: aphantasia: printed 86, computed 86.46
+ok        Results                      the same at alpha .05: controls: printed 98, computed 97.54
+ok        Results                      the same at alpha .05: both: printed 84, computed 84.36
+ok        Table 5                      Kay et al.'s aphantasia Spearman p: printed .001, computed 0.00138815
+ok        Table 5                      Kay et al.'s controls Pearson p: printed <.001, computed 0.000113201
+ok        Discussion                   share of the parameter space with all four signs: printed 97, computed 96.875
+ok        Model                        visual route's image size (px): printed 160, computed 160
+ok        Model                        non-decision time, mean (ms): printed 520, computed 520
+ok        Model                        non-decision time, SD (ms): printed 65, computed 65
+ok        Model                        bound separation a: printed 2.4, computed 2.4
+ok        Model                        diffusion noise s: printed 1, computed 1
+ok        Model                        time step (ms): printed 3, computed 3
+ok        Model                        rho (ms/deg): printed 8.5, computed 8.47893
+ok        Model                        rho0 (ms): printed 815, computed 815.022
+ok        Model                        k0: printed 0.33, computed 0.333198
+ok        Model                        k1 (/deg): printed 0.0042, computed 0.00417206
+ok        Model                        sigma_phi: printed 0.61, computed 0.609738
+ok        Model                        sigma_psi: printed 0.46, computed 0.458103
+ok        Model                        error factor at 150 deg: printed 0.96, computed 0.959008
+ok        Model                        r(RT at 0 deg, slope) in Kay et al.'s aphantasia group: printed 0.03, computed 0.028522
+ok        Model                        the same in controls: printed <0.01, computed 0.00329518
+KNOWN     Model                        the error factor's change of r: on average: printed 0.004, computed 0.00485934   [0.004 is the median change; the mean is about 0.005 (0.0049 for aphantasia, 0.0046 for controls)]
+ok        Model                        the error factor's change of r: largest: printed 0.02, computed 0.0207424
+ok        Model                        the error factor's sign changes (count): printed 0, computed 0
+ok        Model                        trial-to-trial variability: increase of the RT SD (%, largest): printed <2, computed 1.47121
+ok        Appendix B                   spatial d' above visual d' at every level (count of figure x level): printed 168, computed 168
+ok        Appendix B                   median d' ratio, s_jit 25: printed 2.8, computed 2.78367
+ok        Appendix B                   median d' ratio across s_jit 20-35: smallest ('2.8-2.9'): printed 2.8, computed 2.78367
+ok        Appendix B                   median d' ratio across s_jit 20-35: largest: printed 2.9, computed 2.91013
+ok        Appendix B                   representative setting's mean visual unreliability: printed 1.29, computed 1.28866
+ok        Appendix B                   the same, SD: printed 3.47, computed 3.4716
+ok        Appendix B, misalignment table rotation error N(0, 25^2): within +/-45 deg (%): printed 93, computed 92.8139
+ok        Appendix B, misalignment table rotation error N(0, 25^2): mean absolute: printed 20, computed 19.9471
+ok        Appendix B, misalignment table rotation error N(0, 25^2): median absolute: printed 17, computed 16.8622
+ok        Appendix B, misalignment table rotation error N(0, 25^2): 90th percentile absolute: printed 41, computed 41.1213
+ok        Appendix B, misalignment table rotation error N(0, 30^2): within +/-45 deg (%): printed 87, computed 86.6386
+ok        Appendix B, misalignment table rotation error N(0, 30^2): mean absolute: printed 24, computed 23.9365
+ok        Appendix B, misalignment table rotation error N(0, 30^2): median absolute: printed 20, computed 20.2347
+ok        Appendix B, misalignment table rotation error N(0, 30^2): 90th percentile absolute: printed 49, computed 49.3456
+ok        Appendix                     Pearson and Spearman agree in sign (%, the smaller of the two groups): printed >99, computed 99.2
+ok        Parameter table              representative ability_mean: printed 4.63, computed 4.62679
+ok        Parameter table              representative ability_sd: printed 3.51, computed 3.50923
+ok        Parameter table              representative reliance_mean: printed 0.30, computed 0.303977
+ok        Parameter table              representative reliance_sd: printed 0.74, computed 0.741793
+ok        Parameter table              representative unreliability_mean: printed 1.29, computed 1.28866
+ok        Parameter table              representative unreliability_sd: printed 3.47, computed 3.4716
+ok        Parameter table              range of ability_mean, lower: printed 0.5, computed 0.5
+ok        Parameter table              range of ability_mean, upper: printed 6, computed 6
+ok        Parameter table              range of ability_sd, lower: printed 0, computed 0
+ok        Parameter table              range of ability_sd, upper: printed 5, computed 5
+ok        Parameter table              range of reliance_mean, lower: printed 0, computed 0
+ok        Parameter table              range of reliance_mean, upper: printed 3, computed 3
+ok        Parameter table              range of reliance_sd, lower: printed 0, computed 0
+ok        Parameter table              range of reliance_sd, upper: printed 5, computed 5
+ok        Parameter table              range of unreliability_mean, lower: printed 1, computed 1
+ok        Parameter table              range of unreliability_mean, upper: printed 10, computed 10
+ok        Parameter table              range of unreliability_sd, lower: printed 0, computed 0
+ok        Parameter table              range of unreliability_sd, upper: printed 5, computed 5
+ok        Appendix                     partition: settings: printed 1024, computed 1024
+ok        Appendix                     partition: participants per group: printed 500, computed 500
+ok        Appendix                     magnitude target: RT difference (ms): printed 513, computed 513.389
+ok        Appendix                     magnitude target: accuracy difference: printed 0.107, computed 0.106563
+ok        Appendix                     magnitude target: aphantasia b (ms): printed -198, computed -197.974
+ok        Appendix                     magnitude target: controls b (ms): printed 307, computed 307.318
+ok        Appendix                     accuracy band half-width: printed 0.05, computed 0.05
+ok        Appendix                     accuracy band in standard errors (about): printed ~2.5, computed 2.4486
+ok        Appendix                     search: settings screened: printed 8192, computed 8192
+ok        Appendix                     search: participants per group in the screen: printed 30, computed 30
+ok        Appendix                     search: settings kept: printed 50, computed 50
+ok        Appendix                     search: experiments per kept setting: printed 100, computed 100
+ok        Appendix                     search: participants per group in the large run: printed 1500, computed 1500
+ok        Appendix                     selection: detection weight: printed 0.6, computed 0.6
+ok        Appendix                     selection: magnitude weight: printed 0.4, computed 0.4
+ok        Appendix                     the figure's experiment: central band of the means (%): printed 80, computed 80
+ok        Appendix                     the figure's experiment: central band of the window differences (%): printed 50, computed 50
+ok        Appendix                     all four signs, s_jit 25 (%): printed 96.9, computed 96.875
+ok        Appendix                     the same, count: printed 992, computed 992
+ok        Appendix                     95% interval, lower, s_jit 25: printed 95.6, computed 95.6218
+ok        Appendix                     95% interval, upper, s_jit 25: printed 97.8, computed 97.7778
+ok        Appendix                     all four signs, s_jit 30 (%): printed 96.3, computed 96.2891
+ok        Appendix                     95% interval, lower, s_jit 30: printed 94.9, computed 94.9475
+ok        Appendix                     95% interval, upper, s_jit 30: printed 97.3, computed 97.2846
+ok        Appendix                     aphantasia slower in every setting (%): printed 100, computed 100
+ok        Appendix                     settings without higher accuracy in aphantasia (%): printed 0.2, computed 0.195312
+ok        Appendix                     their mean ability ('~0.5', the bottom 2% of the range 0.5-6: largest): printed <0.6, computed 0.566251
+ok        Appendix                     their reversed accuracy difference, larger: printed 0.014, computed 0.01375
+ok        Appendix                     their reversed accuracy difference, smaller: printed 0.002, computed 0.002125
+ok        Appendix                     settings without the aphantasia correlation: printed 20, computed 20
+ok        Appendix                     settings without the controls' correlation: printed 10, computed 10
+ok        Appendix                     their mean visual unreliability (smallest, above 6): printed >6, computed 6.4841
+ok        Partition table              pattern ++++, s_jit 25 (%): printed 96.9, computed 96.875
+ok        Partition table              pattern ++++, s_jit 30 (%): printed 96.3, computed 96.2891
+ok        Partition table              pattern ++-+, s_jit 25 (%): printed 2.0, computed 1.95312
+ok        Partition table              pattern ++-+, s_jit 30 (%): printed 2.4, computed 2.44141
+ok        Partition table              pattern +++-, s_jit 25 (%): printed 1.0, computed 0.976562
+ok        Partition table              pattern +++-, s_jit 30 (%): printed 1.2, computed 1.17188
+ok        Partition table              pattern +-++, s_jit 25 (%): printed 0.2, computed 0.195312
+ok        Partition table              pattern +-++, s_jit 30 (%): printed 0, computed 0
+ok        Partition table              pattern ++--, s_jit 25 (%): printed 0, computed 0
+ok        Partition table              pattern ++--, s_jit 30 (%): printed 0.1, computed 0.0976562
+ok        Partition table              the other 11 patterns, s_jit 25 (%): printed 0, computed 0
+ok        Partition table              the other 11 patterns, s_jit 30 (%): printed 0, computed 0
+ok        Appendix                     random axis: all four signs, s_jit 19 (%): printed 97.0, computed 96.9727
+ok        Appendix                     random axis: all four signs, s_jit 24 (%): printed 96.1, computed 96.0938
+ok        Appendix                     sensitivity matrices, vertical 25 against random 19: printed 0.998, computed 0.997748
+ok        Ablation table               all: aphantasia r, median: printed -.58, computed -0.582263
+ok        Ablation table               all: aphantasia r, 10th percentile: printed -.72, computed -0.719066
+ok        Ablation table               all: aphantasia r, 90th percentile: printed -.11, computed -0.114579
+ok        Ablation table               all: controls r, median: printed +.36, computed 0.359478
+ok        Ablation table               all: controls r, 10th percentile: printed +.13, computed 0.128913
+ok        Ablation table               all: controls r, 90th percentile: printed +.53, computed 0.534334
+ok        Ablation table               without reliance variation: controls r, median: printed +.31, computed 0.314183
+ok        Ablation table               without reliance variation: controls r, 10th percentile: printed +.01, computed 0.0141652
+ok        Ablation table               without reliance variation: controls r, 90th percentile: printed +.51, computed 0.512949
+ok        Ablation table               without unreliability variation: controls r, median: printed +.18, computed 0.175447
+ok        Ablation table               without unreliability variation: controls r, 10th percentile: printed +.04, computed 0.0364247
+ok        Ablation table               without unreliability variation: controls r, 90th percentile: printed +.33, computed 0.330222
+ok        Ablation table               without either visual-route variation: controls r, median: printed +.01, computed 0.0105248
+ok        Ablation table               without either visual-route variation: controls r, 10th percentile: printed -.05, computed -0.0474568
+ok        Ablation table               without either visual-route variation: controls r, 90th percentile: printed +.07, computed 0.071277
+ok        Ablation table               without ability variation: aphantasia r, median: printed -.02, computed -0.0211208
+ok        Ablation table               without ability variation: aphantasia r, 10th percentile: printed -.08, computed -0.078845
+ok        Ablation table               without ability variation: aphantasia r, 90th percentile: printed +.04, computed 0.0414565
+ok        Ablation table               without ability variation: controls r, median: printed +.39, computed 0.393529
+ok        Ablation table               without ability variation: controls r, 10th percentile: printed +.14, computed 0.135327
+ok        Ablation table               without ability variation: controls r, 90th percentile: printed +.59, computed 0.594625
+ok        Appendix C                   d_ref: printed 2.90, computed 2.8999
+ok        Appendix C                   drift form: settings: printed 256, computed 256
+ok        Appendix C                   all four signs at every k >= 0 (%, smallest): printed >=90, computed 90.2344
+ok        Drift-form table             k = -2.0: all four signs (%): printed 0.0, computed 0
+ok        Drift-form table             k = -2.0: 95% interval, lower: printed 0.0, computed 0
+ok        Drift-form table             k = -2.0: 95% interval, upper: printed 1.5, computed 1.47844
+ok        Drift-form table             k = -2.0: aphantasia slower (%): printed 58.2, computed 58.2031
+ok        Drift-form table             k = -2.0: aphantasia more accurate (%): printed 45.3, computed 45.3125
+ok        Drift-form table             k = -2.0: aphantasia r < 0 (%): printed 100.0, computed 100
+ok        Drift-form table             k = -2.0: controls r > 0 (%): printed 0.4, computed 0.390625
+ok        Drift-form table             k = -2.0: median RT difference (ms): printed 4, computed 3.7376
+ok        Drift-form table             k = -2.0: median accuracy difference: printed -.001, computed -0.0009375
+ok        Drift-form table             k = -2.0: median aphantasia r: printed -.56, computed -0.555765
+ok        Drift-form table             k = -2.0: median controls r: printed -.56, computed -0.562573
+ok        Drift-form table             k = -1.5: all four signs (%): printed 0.0, computed 0
+ok        Drift-form table             k = -1.5: 95% interval, lower: printed 0.0, computed 0
+ok        Drift-form table             k = -1.5: 95% interval, upper: printed 1.5, computed 1.47844
+ok        Drift-form table             k = -1.5: aphantasia slower (%): printed 77.7, computed 77.7344
+ok        Drift-form table             k = -1.5: aphantasia more accurate (%): printed 41.4, computed 41.4062
+ok        Drift-form table             k = -1.5: aphantasia r < 0 (%): printed 98.8, computed 98.8281
+ok        Drift-form table             k = -1.5: controls r > 0 (%): printed 0.8, computed 0.78125
+ok        Drift-form table             k = -1.5: median RT difference (ms): printed 12, computed 12.269
+ok        Drift-form table             k = -1.5: median accuracy difference: printed -.002, computed -0.0018125
+ok        Drift-form table             k = -1.5: median aphantasia r: printed -.57, computed -0.56644
+ok        Drift-form table             k = -1.5: median controls r: printed -.55, computed -0.550522
+ok        Drift-form table             k = -1.0: all four signs (%): printed 3.9, computed 3.90625
+ok        Drift-form table             k = -1.0: 95% interval, lower: printed 2.1, computed 2.13538
+ok        Drift-form table             k = -1.0: 95% interval, upper: printed 7.0, computed 7.04006
+ok        Drift-form table             k = -1.0: aphantasia slower (%): printed 97.7, computed 97.6562
+ok        Drift-form table             k = -1.0: aphantasia more accurate (%): printed 71.5, computed 71.4844
+ok        Drift-form table             k = -1.0: aphantasia r < 0 (%): printed 98.4, computed 98.4375
+ok        Drift-form table             k = -1.0: controls r > 0 (%): printed 6.2, computed 6.25
+ok        Drift-form table             k = -1.0: median RT difference (ms): printed 61, computed 60.9394
+ok        Drift-form table             k = -1.0: median accuracy difference: printed .008, computed 0.0085
+ok        Drift-form table             k = -1.0: median aphantasia r: printed -.56, computed -0.562829
+ok        Drift-form table             k = -1.0: median controls r: printed -.50, computed -0.496024
+ok        Drift-form table             k = -0.5: all four signs (%): printed 51.6, computed 51.5625
+ok        Drift-form table             k = -0.5: 95% interval, lower: printed 45.5, computed 45.4628
+ok        Drift-form table             k = -0.5: 95% interval, upper: printed 57.6, computed 57.616
+ok        Drift-form table             k = -0.5: aphantasia slower (%): printed 100.0, computed 100
+ok        Drift-form table             k = -0.5: aphantasia more accurate (%): printed 94.9, computed 94.9219
+ok        Drift-form table             k = -0.5: aphantasia r < 0 (%): printed 97.7, computed 97.6562
+ok        Drift-form table             k = -0.5: controls r > 0 (%): printed 54.7, computed 54.6875
+ok        Drift-form table             k = -0.5: median RT difference (ms): printed 284, computed 284.226
+ok        Drift-form table             k = -0.5: median accuracy difference: printed .068, computed 0.0676667
+ok        Drift-form table             k = -0.5: median aphantasia r: printed -.58, computed -0.575105
+ok        Drift-form table             k = -0.5: median controls r: printed .03, computed 0.0290856
+ok        Drift-form table             k = 0.0: all four signs (%): printed 90.2, computed 90.2344
+ok        Drift-form table             k = 0.0: 95% interval, lower: printed 86.0, computed 85.9814
+ok        Drift-form table             k = 0.0: 95% interval, upper: printed 93.3, computed 93.2976
+ok        Drift-form table             k = 0.0: aphantasia slower (%): printed 100.0, computed 100
+ok        Drift-form table             k = 0.0: aphantasia more accurate (%): printed 99.6, computed 99.6094
+ok        Drift-form table             k = 0.0: aphantasia r < 0 (%): printed 96.1, computed 96.0938
+ok        Drift-form table             k = 0.0: controls r > 0 (%): printed 94.5, computed 94.5312
+ok        Drift-form table             k = 0.0: median RT difference (ms): printed 615, computed 614.921
+ok        Drift-form table             k = 0.0: median accuracy difference: printed .146, computed 0.146083
+ok        Drift-form table             k = 0.0: median aphantasia r: printed -.59, computed -0.586628
+ok        Drift-form table             k = 0.0: median controls r: printed .37, computed 0.367427
+ok        Drift-form table             k = 0.5: all four signs (%): printed 95.3, computed 95.3125
+ok        Drift-form table             k = 0.5: 95% interval, lower: printed 92.0, computed 91.9866
+ok        Drift-form table             k = 0.5: 95% interval, upper: printed 97.3, computed 97.2985
+ok        Drift-form table             k = 0.5: aphantasia slower (%): printed 100.0, computed 100
+ok        Drift-form table             k = 0.5: aphantasia more accurate (%): printed 99.6, computed 99.6094
+ok        Drift-form table             k = 0.5: aphantasia r < 0 (%): printed 97.3, computed 97.2656
+ok        Drift-form table             k = 0.5: controls r > 0 (%): printed 98.4, computed 98.4375
+ok        Drift-form table             k = 0.5: median RT difference (ms): printed 852, computed 851.522
+ok        Drift-form table             k = 0.5: median accuracy difference: printed .198, computed 0.198271
+ok        Drift-form table             k = 0.5: median aphantasia r: printed -.59, computed -0.594763
+ok        Drift-form table             k = 0.5: median controls r: printed .40, computed 0.396341
+ok        Drift-form table             k = 1.0: all four signs (%): printed 98.8, computed 98.8281
+ok        Drift-form table             k = 1.0: 95% interval, lower: printed 96.6, computed 96.6118
+ok        Drift-form table             k = 1.0: 95% interval, upper: printed 99.6, computed 99.6007
+ok        Drift-form table             k = 1.0: aphantasia slower (%): printed 100.0, computed 100
+ok        Drift-form table             k = 1.0: aphantasia more accurate (%): printed 100.0, computed 100
+ok        Drift-form table             k = 1.0: aphantasia r < 0 (%): printed 99.6, computed 99.6094
+ok        Drift-form table             k = 1.0: controls r > 0 (%): printed 99.2, computed 99.2188
+ok        Drift-form table             k = 1.0: median RT difference (ms): printed 964, computed 963.836
+ok        Drift-form table             k = 1.0: median accuracy difference: printed .213, computed 0.213333
+ok        Drift-form table             k = 1.0: median aphantasia r: printed -.59, computed -0.585724
+ok        Drift-form table             k = 1.0: median controls r: printed .36, computed 0.356613
+ok        Drift-form table             k = 1.5: all four signs (%): printed 95.7, computed 95.7031
+ok        Drift-form table             k = 1.5: 95% interval, lower: printed 92.5, computed 92.4708
+ok        Drift-form table             k = 1.5: 95% interval, upper: printed 97.6, computed 97.584
+ok        Drift-form table             k = 1.5: aphantasia slower (%): printed 100.0, computed 100
+ok        Drift-form table             k = 1.5: aphantasia more accurate (%): printed 100.0, computed 100
+ok        Drift-form table             k = 1.5: aphantasia r < 0 (%): printed 98.8, computed 98.8281
+ok        Drift-form table             k = 1.5: controls r > 0 (%): printed 96.5, computed 96.4844
+ok        Drift-form table             k = 1.5: median RT difference (ms): printed 990, computed 990.146
+ok        Drift-form table             k = 1.5: median accuracy difference: printed .222, computed 0.221562
+ok        Drift-form table             k = 1.5: median aphantasia r: printed -.57, computed -0.566879
+ok        Drift-form table             k = 1.5: median controls r: printed .30, computed 0.30355
+ok        Drift-form table             k = 2.0: all four signs (%): printed 94.5, computed 94.5312
+ok        Drift-form table             k = 2.0: 95% interval, lower: printed 91.0, computed 91.031
+ok        Drift-form table             k = 2.0: 95% interval, upper: printed 96.7, computed 96.7148
+ok        Drift-form table             k = 2.0: aphantasia slower (%): printed 100.0, computed 100
+ok        Drift-form table             k = 2.0: aphantasia more accurate (%): printed 100.0, computed 100
+ok        Drift-form table             k = 2.0: aphantasia r < 0 (%): printed 100.0, computed 100
+ok        Drift-form table             k = 2.0: controls r > 0 (%): printed 94.5, computed 94.5312
+ok        Drift-form table             k = 2.0: median RT difference (ms): printed 988, computed 987.574
+ok        Drift-form table             k = 2.0: median accuracy difference: printed .222, computed 0.221646
+ok        Drift-form table             k = 2.0: median aphantasia r: printed -.54, computed -0.544717
+ok        Drift-form table             k = 2.0: median controls r: printed .26, computed 0.256342

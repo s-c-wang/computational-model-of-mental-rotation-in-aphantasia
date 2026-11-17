@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mrmodel"
+version = "1.0.0"
+description = "A computational model of mental rotation in aphantasia: the code and results behind Wang & Ullman (2026)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Shiu-Cheng Wang" }, { name = "Tomer Ullman" }]
+dependencies = ["numpy", "scipy", "pandas", "matplotlib", "seaborn", "ptitprince", "openpyxl", "pillow"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

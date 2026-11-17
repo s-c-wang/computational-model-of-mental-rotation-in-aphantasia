@@ -1,0 +1,343 @@
+{
+  "schema": "Ganis & Kievit cube-assembly figures. Each entry: `arms` (cubes per arm) + an `original` heading list (one signed-axis string per arm: x/-x/y/-y/z/-z). The MIRROR ('different' partner) is taken from `reversed` (an explicit heading list, used when the enantiomorph is NOT a coordinate reflection, e.g. gk_19) if present; otherwise it is derived by reflecting the original across `mirror_axis` (default 'x') -- a coordinate reflection that preserves cube-by-cube correspondence, which the spatial readout f_S relies on. Built by stimuli.ganis_kievit(arms, directions).",
+  "inclusion_rule": "A figure is USED only if its 'different' partner (a) is G&K's own foil, reproduced by this library, AND (b) satisfies the two criteria Shepard & Metzler (1971) state for mirror pairs: the foil is a TRUE ENANTIOMORPH -- they chose 'objects that were mirror images or isomers of each other ... to prevent subjects from discovering some distinctive feature possessed by only one of the two objects and thereby reaching a decision of non-congruence without actually having to carry out any mental rotation' -- and NO FIGURE IS CONGRUENT TO ITS OWN MIRROR ('no shape could be transformed into itself or any other by any reflection or rotation'). Six of the 48 fail, leaving 42: gk_17 and gk_25 fail (a), gk_19, gk_20, gk_29 and gk_47 fail (b). Each carries its own `note` with the specific reason and the evidence. Criterion (b) matters most here: a foil that differs by one local feature can be rejected by feature-matching WITHOUT rotating anything, which is exactly the imagery-free shortcut this project is trying to measure rather than hand to the participant. Kept as a stated rule, not a per-figure judgement, so it can be pre-registered and does not read as post-hoc item selection.",
+  "achirality_note": "FOUR figures are ACHIRAL -- their coordinate reflection is congruent to the original under a proper rotation, so a reflection foil is DEGENERATE: the 'different' member is the same object at another orientation. Exhaustively verified over the 24 proper rotations of the cube (a rigid motion between two cube assemblies must map cube centres to cube centres, so it is a lattice symmetry -- those 24 are the complete search, not a sample). They are gk_19, gk_20, gk_29 and gk_47; all four are excluded. This is very likely why G&K built 'different' objects by flipping an end arm rather than by reflecting: for an achiral object a true mirror foil DOES NOT EXIST, so reflection cannot be a universal construction rule. Achirality requires a palindromic arm sequence (the mirror maps the chain onto itself read backwards) but is not implied by one: 11 figures have palindromic arms and only 4 are achiral.",
+  "correspondence_note": "The spatial readout f_S compares the two cube clouds ROW BY ROW, so it assumes cube i of the foil corresponds to cube i of the original. A min over the two chain readings (forward and reversed) was considered as a way to drop that assumption, and DELIBERATELY NOT IMPLEMENTED: the reversed reading wins on exactly gk_17 and gk_25 and on no other figure, and those two are the only ones involved whose arm sequence is NOT palindromic -- so their reversed reading pairs cubes across arms of DIFFERENT lengths (gk_17 joints [1,4,6,8] forward vs [2,4,7,8] reversed; gk_25 [2,4,6,7] vs [1,3,5,7]). It is an incoherent relabelling that happens to score lower, not an alternative alignment. On the 11 palindromic figures, where reversal is the one structurally legitimate re-reading, it never wins. Both figures are excluded anyway, so the rule would never fire on the 42 that remain.",
+  "render": { "view": "gk1", "light": "gk1" },
+  "render_note": "view/light are NAMES of presets defined in src/mrmodel/stimuli.py (VIEWS, LIGHTS) -- no raw values here. The block above is the default for every figure; any entry may add its own \"render\" block (either key) to override it.",
+  "world_bound": "cube",
+  "world_bound_note": "id of the figure whose 3D bounding sphere would set a UNIVERSAL render scale (absolute size preserved, faithful to G&K). The model does not use it: each figure is framed by its own bounding sphere, so every figure fills the frame alike.",
+  "pairs": [
+    {
+      "id": "cube",
+      "arms": [4, 4, 4, 4, 4, 4, 4, 3],
+      "original": ["x", "y", "-x", "z",
+                   "x", "-y", "-x", "-z"],
+      "mirror_axis": "x",
+      "render": { "view": "gk2", "light": "gk2" }
+    },
+    {
+      "id": "gk_01",
+      "arms": [2, 3, 3, 2],
+      "original": ["y", "-z", "x", "z"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_02",
+      "arms": [2, 3, 3, 2],
+      "original": ["-x", "-z", "-x", "-y"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_03",
+      "arms": [2, 3, 3, 2],
+      "original": ["y", "z", "x", "z"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_04",
+      "arms": [2, 3, 3, 3],
+      "original": ["y", "-z", "x", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk2", "light": "gk2" }
+    },
+    {
+      "id": "gk_05",
+      "arms": [2, 3, 3, 3],
+      "original": ["y", "z", "x", "z"],
+      "mirror_axis": "x",
+      "render": { "view": "gk2", "light": "gk2" }
+    },
+    {
+      "id": "gk_06",
+      "arms": [3, 3, 3, 2],
+      "original": ["-y", "x", "z", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk11", "light": "gk1" }
+    },
+    {
+      "id": "gk_07",
+      "arms": [2, 3, 4, 2],
+      "original": ["-y", "x", "z", "-x"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_08",
+      "arms": [2, 4, 3, 2],
+      "original": ["y", "-z", "x", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk2", "light": "gk2" }
+    },
+    {
+      "id": "gk_09",
+      "arms": [2, 3, 4, 2],
+      "original": ["-y", "x", "z", "x"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_10",
+      "arms": [3, 4, 3, 2],
+      "original": ["-x", "-z", "x", "-y"],
+      "mirror_axis": "y",
+      "render": { "view": "gk3", "light": "gk3" }
+    },
+    {
+      "id": "gk_11",
+      "arms": [3, 4, 3, 2],
+      "original": ["x", "-z", "-y", "-x"],
+      "mirror_axis": "y",
+      "render": { "view": "gk11", "light": "gk1" }
+    },
+    {
+      "id": "gk_12",
+      "arms": [3, 4, 3, 2],
+      "original": ["x", "-z", "x", "-y"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_13",
+      "arms": [2, 3, 4, 2],
+      "original": ["-z", "x", "z", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_14",
+      "arms": [2, 4, 3, 2],
+      "original": ["y", "-z", "x", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk3", "light": "gk3" }
+    },
+    {
+      "id": "gk_15",
+      "arms": [2, 3, 4, 2],
+      "original": ["z", "x", "z", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk1", "light": "gk1" }
+    },
+    {
+      "id": "gk_16",
+      "arms": [3, 3, 4, 2],
+      "original": ["-z", "x", "z", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_17",
+      "excluded": "foil-not-gk (none defined; default reflection fabricated)",
+      "arms": [2, 4, 3, 3],
+      "original": ["-z", "x", "-y", "z"],
+      "note": "EXCLUDED -- fails inclusion_rule (a): NO FOIL IS DEFINED. This record specifies neither `reversed` nor `mirror_axis`, so a loader falls back to the default mirror_axis 'x' and FABRICATES a reflection that was never authored. That reflection is a valid enantiomorph (the figure is chiral), but it is not G&K's published foil: silhouette IoU vs 17_0_R.jpg is 0.50, against a 0.83-0.88 cross-renderer ceiling (the object itself matches at 0.87, so the figure is right and only the foil is wrong). Either author a `reversed` list matching G&K's foil, as gk_19/gk_20 do, or leave it excluded. Do not let the default stand in silently."
+    },
+    {
+      "id": "gk_18",
+      "arms": [2, 4, 3, 3],
+      "original": ["y", "-z", "x", "-z"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_19",
+      "excluded": "foil-not-mirror (G&K pseudo-mirror: flipped end arm) + achiral",
+      "arms": [2, 4, 4, 2],
+      "original": ["y", "-z", "x", "-y"],
+      "reversed": ["y", "-z", "x", "y"],
+      "note": "EXCLUDED -- fails inclusion_rule (b): G&K's foil is a PSEUDO-MIRROR. The `reversed` list above does faithfully reproduce it (silhouette IoU 0.803 vs 19_0_R.jpg, where a coordinate reflection scores only 0.351), so the reconstruction is correct -- the foil itself is the problem. It differs from the original by one flipped end arm, not by a reflection, which is precisely the 'distinctive feature possessed by only one of the two objects' that S&M designed their isomer pairs to rule out: it can be rejected by feature-matching without rotating anything. Note a true mirror foil is impossible here anyway, because this figure is ACHIRAL (see achirality_note) -- which is presumably why G&K flipped an arm instead.",
+      "render": { "view": "gk2", "light": "gk2" }
+    },
+    {
+      "id": "gk_20",
+      "excluded": "foil-not-mirror (G&K pseudo-mirror: flipped end arm) + achiral",
+      "arms": [2, 4, 4, 2],
+      "original": ["y", "x", "z", "-y"],
+      "reversed": ["-y", "x", "z", "-y"],
+      "note": "EXCLUDED -- fails inclusion_rule (b), identically to gk_19: G&K's foil is a PSEUDO-MIRROR (one flipped end arm), the feature-matching shortcut S&M ruled out. The `reversed` list reproduces it faithfully (silhouette IoU 0.828 vs 20_0_R.jpg; a coordinate reflection scores 0.319), and this figure is also ACHIRAL, so no true mirror foil exists for it.",
+      "render": { "view": "gk3", "light": "gk3" }
+    },
+    {
+      "id": "gk_21",
+      "arms": [2, 4, 4, 2],
+      "original": ["z", "x", "z", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_22",
+      "arms": [3, 4, 4, 2],
+      "original": ["-z", "x", "z", "-y"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_23",
+      "arms": [3, 4, 4, 2],
+      "original": ["y", "-z", "x", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_24",
+      "arms": [3, 4, 4, 2],
+      "original": ["z", "x", "z", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_25",
+      "excluded": "foil-not-gk (valid enantiomorph, but not G&K’s published foil)",
+      "arms": [3, 3, 3, 2],
+      "original": ["-z", "y", "x", "z"],
+      "mirror_axis": "y",
+      "render": { "view": "gk2", "light": "gk2" },
+      "note": "EXCLUDED -- fails inclusion_rule (a): the foil is NOT G&K's. The `mirror_axis: y` reflection above is explicit, chiral and a perfectly good true enantiomorph -- it satisfies S&M's criteria and would make a sound stimulus -- but it is not the object G&K published: silhouette IoU 0.479 vs 25_0_R.jpg, while the figure itself matches 25_0.jpg at 0.828. Keeping it would leave 41 figures carrying G&K's foils and one carrying ours. Excluded for uniform provenance, not because the pair is defective."
+    },
+    {
+      "id": "gk_26",
+      "arms": [3, 3, 3, 2],
+      "original": ["-z", "y", "x", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk2", "light": "gk2" }
+    },
+    {
+      "id": "gk_27",
+      "arms": [2, 3, 3, 3],
+      "original": ["z", "x", "z", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk11", "light": "gk1" }
+    },
+    {
+      "id": "gk_28",
+      "arms": [3, 3, 3, 3],
+      "original": ["y", "-z", "x", "z"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_29",
+      "excluded": "achiral (reflection = original rotated 90 deg about y)",
+      "arms": [3, 3, 3, 3],
+      "original": ["y", "x", "z", "-y"],
+      "mirror_axis": "x",
+      "note": "EXCLUDED -- fails inclusion_rule (b): ACHIRAL. The x-reflection equals the original rotated 90 deg about y, so the 'different' partner is the SAME object at another orientation, violating S&M's 'no shape could be transformed into itself ... by any reflection or rotation'. Exactly 1 of the 24 proper rotations aligns them and it is NOT about the vertical axis, which is why G&K's vertical-axis-only spec did not catch it and why a yaw-only comparison still separates the pair numerically (yaw-only floor 0.575, among the largest in the set). Formal answerability is not the point: a participant reasoning in 3D who finds the non-vertical rotation correctly sees one object and is scored wrong. G&K flag it -- 'the two objects in the different versions of stimuli 29 and 48 can actually be brought in register with a rotation around a non-vertical axis' -- and report that dropping its different trials changed none of their results, which shows one bad item in twelve does not move a group mean, not that the item is sound. See gk_47."
+    },
+    {
+      "id": "gk_30",
+      "arms": [3, 3, 3, 3],
+      "original": ["z", "x", "z", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_31",
+      "arms": [2, 4, 3, 3],
+      "original": ["-x", "-z", "x", "-y"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_32",
+      "arms": [2, 4, 3, 3],
+      "original": ["y", "-z", "x", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk3", "light": "gk3" }
+    },
+    {
+      "id": "gk_33",
+      "arms": [2, 4, 3, 3],
+      "original": ["x", "-z", "x", "-y"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_34",
+      "arms": [2, 4, 3, 3],
+      "original": ["y", "-z", "x", "y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk11", "light": "gk1" }
+    },
+    {
+      "id": "gk_35",
+      "arms": [3, 3, 4, 3],
+      "original": ["-y", "x", "z", "-x"],
+      "mirror_axis": "y",
+      "render": { "view": "gk11", "light": "gk1" }
+    },
+    {
+      "id": "gk_36",
+      "arms": [3, 3, 4, 3],
+      "original": ["-y", "x", "z", "y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk3", "light": "gk3" }
+    },
+    {
+      "id": "gk_37",
+      "arms": [3, 3, 4, 3],
+      "original": ["-y", "x", "z", "x"],
+      "mirror_axis": "y"
+    },
+    {
+      "id": "gk_38",
+      "arms": [2, 3, 4, 3],
+      "original": ["-z", "x", "z", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk3", "light": "gk3" }
+    },
+    {
+      "id": "gk_39",
+      "arms": [2, 3, 4, 3],
+      "original": ["y", "x", "z", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk3", "light": "gk3" }
+    },
+    {
+      "id": "gk_40",
+      "arms": [3, 4, 3, 2],
+      "original": ["x", "z", "-y", "z"],
+      "mirror_axis": "x",
+      "render": { "view": "gk1", "light": "gk1" }
+    },
+    {
+      "id": "gk_41",
+      "arms": [3, 4, 3, 3],
+      "original": ["y", "-z", "x", "z"],
+      "mirror_axis": "x",
+      "render": { "view": "gk2", "light": "gk2" }
+    },
+    {
+      "id": "gk_42",
+      "arms": [3, 3, 4, 3],
+      "original": ["y", "x", "z", "-y"],
+      "mirror_axis": "x",
+      "render": { "view": "gk11", "light": "gk1" }
+    },
+    {
+      "id": "gk_43",
+      "arms": [3, 4, 3, 3],
+      "original": ["x", "z", "-y", "z"],
+      "mirror_axis": "x",
+      "render": { "view": "gk1", "light": "gk1" }
+    },
+    {
+      "id": "gk_44",
+      "arms": [2, 4, 4, 3],
+      "original": ["-z", "x", "z", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_45",
+      "arms": [2, 4, 4, 3],
+      "original": ["y", "x", "z", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_46",
+      "arms": [2, 4, 4, 3],
+      "original": ["z", "x", "z", "-y"],
+      "mirror_axis": "x"
+    },
+    {
+      "id": "gk_47",
+      "excluded": "achiral (reflection = original rotated 90 deg about y)",
+      "arms": [3, 4, 4, 3],
+      "original": ["y", "x", "z", "-y"],
+      "mirror_axis": "x",
+      "note": "EXCLUDED -- fails inclusion_rule (b): ACHIRAL, the same defect as gk_29 and from the same heading list. The x-reflection equals the original rotated 90 deg about y (1 of the 24 proper rotations, non-vertical); yaw-only floor 0.469. G&K's paper names 'stimuli 29 and 48' as the alignable ones, but 48 is genuinely chiral here and 47 is the one that is not -- apparently a numbering slip on their part: 47 and 48 are the B and C variants of the same cube sequence 3_4_4_3, and the A variant is absent from their set entirely. Object AND foil were checked against G&K's published 47_0.jpg / 47_0_R.jpg before concluding this."
+    },
+    {
+      "id": "gk_48",
+      "arms": [3, 4, 4, 3],
+      "original": ["y", "z", "x", "z"],
+      "mirror_axis": "y",
+      "note": "VALID mirror pair -- chiral: none of the 24 proper rotations aligns it with its reflection. Recorded explicitly because G&K's paper lists 'stimuli 29 and 48' as bringable into register about a non-vertical axis; that is wrong for 48 as reconstructed here (object AND foil checked against 48_0.jpg / 48_0_R.jpg). The achiral figure in this cube sequence is gk_47. Do not exclude gk_48 on the strength of G&K's sentence."
+    }
+  ]
+}

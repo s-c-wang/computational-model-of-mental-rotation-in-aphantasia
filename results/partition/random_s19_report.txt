@@ -1,0 +1,38 @@
+PARAMETER SPACE PARTITION  imprecision=random  s_jit=19  settings=1024  M=500/group
+
+All four of Kay's signs: 993/1024 = 97.0%  (95% CI 95.7%-97.9%)
+
+Partition over the 16 sign patterns  (aph slower, aph more accurate, aph r < 0, ctl r > 0; + = holds):
+  ++++     993   97.0%
+  ++-+      16    1.6%
+  +++-      12    1.2%
+  +-++       3    0.3%
+
+Each sign on its own:
+  aph slower         100.0%
+  aph more accurate   99.7%
+  aph r < 0           98.4%
+  ctl r > 0           98.8%
+
+Slices (one between-participant spread near zero, < 0.5) -- share showing all four signs:
+  ability_sd       < 0.5: n= 103  all four  83.5%   (aph slower 100%, aph more accurate 99%, aph r < 0 85%, ctl r > 0 99%)
+  unreliability_sd < 0.5: n= 102  all four  91.2%   (aph slower 100%, aph more accurate 99%, aph r < 0 97%, ctl r > 0 95%)
+  reliance_sd      < 0.5: n= 102  all four  95.1%   (aph slower 100%, aph more accurate 100%, aph r < 0 99%, ctl r > 0 96%)
+
+RT-gap angle profile among Kay-pattern settings: gap(0)/gap(100-150) median 1.00 (10-90%: 0.98-1.02); Kay 0.31; share <= 0.5: 0.0%
+
+b frontier (b = r * SD(RT), ms) among Kay-pattern settings:
+  b_aph     median    -150  (10-90%: -220 to -25; min -252, max -0)   Kay -198
+  b_ctl     median     +72  (10-90%: +19 to +130; min +0, max +184)   Kay +307
+  rt_gap    median    +965  (10-90%: +753 to +1159; min +288, max +1389)   Kay +513
+  b_ctl / RT gap: median 0.08, 90th pct 0.16, max 0.44   Kay 0.60
+  settings with BOTH b inside Kay +/- 2 SE: 18/993; with b_ctl inside: 21
+
+Sensitivity (Spearman rho, parameter x margin, all settings):
+                    rt_gap  acc_gap  minus_r_aph  r_ctl  b_aph  b_ctl  rt_slope_gap  acc_slope_gap
+ability_mean         -0.63     0.75         0.19   0.31  -0.13   0.16          0.03           0.04
+ability_sd           -0.31     0.20         0.95   0.04  -0.97   0.01          0.02           0.02
+reliance_mean         0.22     0.07         0.01  -0.14  -0.00  -0.28          0.05           0.03
+reliance_sd           0.17     0.05        -0.00  -0.05   0.00  -0.04         -0.01           0.00
+unreliability_mean    0.52     0.47        -0.01  -0.58   0.00  -0.68         -0.03           0.04
+unreliability_sd      0.05     0.05        -0.01   0.55   0.01   0.46         -0.04          -0.01

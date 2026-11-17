@@ -1,0 +1,17 @@
+# Tests and the quick reproduction on Linux, with the pinned versions. Kay et al.'s data are not in the repository, so
+# the steps and tests that need them are skipped here (they run where the data are placed; see DATA.md).
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt && python -m pip install -e .
+      - run: python -m pytest -q
+      - run: python run.py quick
+      - name: the quick run reproduces the shipped results
+        run: git diff --exit-code -- results

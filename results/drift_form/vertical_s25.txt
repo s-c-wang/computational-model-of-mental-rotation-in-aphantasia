@@ -1,0 +1,15 @@
+Drift form v = z / d~^k * d_ref^(k-1) (d_ref = 2.90, the median spatial d' at s_jit 25); 256 partition settings, M = 500 per group, comparison stage, 100-150 deg.
+signs: aphantasia slower, more accurate, r < 0 in aphantasia, r > 0 in controls (Pearson).
+
+      k |         all four signs | aph slower aph more acc  aph r<0  ctl r>0 | median RT gap, acc gap, r_aph, r_ctl
+   -2.0 |   0.0% [ 0.0,   1.5] |      58.2%        45.3%   100.0%     0.4% |     +4 ms  -0.001  -0.56  -0.56
+   -1.5 |   0.0% [ 0.0,   1.5] |      77.7%        41.4%    98.8%     0.8% |    +12 ms  -0.002  -0.57  -0.55
+   -1.0 |   3.9% [ 2.1,   7.0] |      97.7%        71.5%    98.4%     6.2% |    +61 ms  +0.008  -0.56  -0.50
+   -0.5 |  51.6% [45.5,  57.6] |     100.0%        94.9%    97.7%    54.7% |   +284 ms  +0.068  -0.58  +0.03
+    0.0 |  90.2% [86.0,  93.3] |     100.0%        99.6%    96.1%    94.5% |   +615 ms  +0.146  -0.59  +0.37
+    0.5 |  95.3% [92.0,  97.3] |     100.0%        99.6%    97.3%    98.4% |   +852 ms  +0.198  -0.59  +0.40
+    1.0 |  98.8% [96.6,  99.6] |     100.0%       100.0%    99.6%    99.2% |   +964 ms  +0.213  -0.59  +0.36
+    1.5 |  95.7% [92.5,  97.6] |     100.0%       100.0%    98.8%    96.5% |   +990 ms  +0.222  -0.57  +0.30
+    2.0 |  94.5% [91.0,  96.7] |     100.0%       100.0%   100.0%    94.5% |   +988 ms  +0.222  -0.54  +0.26
+
+check, k = 1 against the partition run on the same settings: all four signs in 98.8% here, 97.3% in the partition; same verdict in 97.7% of settings

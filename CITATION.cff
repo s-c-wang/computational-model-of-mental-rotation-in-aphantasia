@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper."
+title: "A computational model of mental rotation in aphantasia: code and results"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/s-c-wang/computational-model-of-mental-rotation-in-aphantasia"
+authors:
+  - family-names: Wang
+    given-names: Shiu-Cheng
+  - family-names: Ullman
+    given-names: Tomer
+preferred-citation:
+  type: article
+  title: "A Computational Model of Mental Rotation in Aphantasia"
+  authors:
+    - family-names: Wang
+      given-names: Shiu-Cheng
+    - family-names: Ullman
+      given-names: Tomer
+  year: 2026
+  notes: "Preprint, PsyArXiv"

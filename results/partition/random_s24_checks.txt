@@ -1,0 +1,19 @@
+[random s_jit 24] 1024 settings
+
+1. Centre independence (parameters outside the first, hand-centred box; 6 searched):
+   0 outside: n =    2, all four signs 100.0%
+   1 outside: n =   18, all four signs  94.4%
+   2 outside: n =  104, all four signs  99.0%
+   3 outside: n =  254, all four signs  95.7%
+   4 outside: n =  326, all four signs  94.8%
+   5 outside: n =  256, all four signs  97.3%
+   6 outside: n =   64, all four signs  95.3%
+   far (5 or 6 of 6 outside): n = 320, all four signs 96.9%
+   near (at most 2 outside):        n = 124, all four signs 98.4%
+
+2. Settings lacking a group difference: 0
+
+3. Kay-pattern settings with both b within Kay +/- 2 SE (aph [-352, -44], ctl [159, 455] ms): 0 of 984
+
+4. Settings without the aphantasia correlation (r >= 0): 31; their ability_sd at most 0.50
+   Settings without the controls' correlation (r <= 0): 11; their unreliability_mean at least 3.86

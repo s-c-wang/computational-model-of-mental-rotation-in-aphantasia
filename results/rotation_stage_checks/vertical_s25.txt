@@ -1,0 +1,13 @@
+[vertical_s25] checks of the rotation stage
+
+1. The error factor's effect on the window correlations (1000 experiments; the rotation stage without speed differences against the comparison stage alone):
+   spearman_aph: median |change| 0.0040, mean 0.0049, max 0.0207; sign changed in 0.0% of experiments
+   pearson_ctl: median |change| 0.0040, mean 0.0046, max 0.0183; sign changed in 0.0% of experiments
+
+2. In Kay et al.'s data: r(RT at 0 deg, slope of RT over 50-150 deg)   [Spearman]   r(intercept, slope)
+   aphantasia n =  91:  +0.029  [+0.023]   +0.131
+   control    n = 107:  +0.003  [+0.062]   +0.185
+
+3. Trial-to-trial rotation time (SD 0.33 s at 180 deg, variance proportional to angle), added to the between-participant SD of window RT:
+   aphantasia Kay window SD 767 ms;  1x: +44 ms per mean -> SD 768 (+0.16%);  3x: +132 ms per mean -> SD 778 (+1.47%)
+   control    Kay window SD 843 ms;  1x: +47 ms per mean -> SD 844 (+0.16%);  3x: +142 ms per mean -> SD 855 (+1.40%)

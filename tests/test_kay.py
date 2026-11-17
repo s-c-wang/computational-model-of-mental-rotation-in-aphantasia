@@ -1,0 +1,47 @@
+"""
+Kay et al.'s (2024) numbers the model is compared with: their sample after exclusions, the search's magnitude targets
+(criteria.py), the within-group correlations, and the recomputation of their tests (kay_tests.py) against what they
+report. Skipped without their data (see DATA.md).
+"""
+import pytest
+
+from mrmodel import criteria, kay_data, kay_tests
+
+pytestmark = pytest.mark.skipif(not kay_data.KAY_XLSX.exists(), reason="needs Kay et al.'s data (DATA.md)")
+
+
+@pytest.fixture(scope="module")
+def df():
+    return kay_data.load()
+
+
+@pytest.fixture(scope="module")
+def kay(df):
+    return kay_data.summary(df)
+
+
+def test_sample(kay):
+    assert {g: kay["groups"][g]["n"] for g in kay_data.GROUPS} == {"aphantasia": 91, "control": 107}
+
+
+def test_search_targets(kay):
+    a, c = kay["groups"]["aphantasia"], kay["groups"]["control"]
+    assert (round(kay["rt_gap"]), round(kay["rt_gap_se"])) == (criteria.KAY_RT_GAP, criteria.KAY_RT_GAP_SE)
+    assert (round(a["b"]), round(a["b_se"])) == (criteria.KAY_B_APH, criteria.KAY_B_APH_SE)
+    assert (round(c["b"]), round(c["b_se"])) == (criteria.KAY_B_CTL, criteria.KAY_B_CTL_SE)
+    assert round(kay["acc_gap"], 3) == criteria.KAY_ACC_GAP
+
+
+def test_correlations(kay):
+    a, c = kay["groups"]["aphantasia"], kay["groups"]["control"]
+    assert round(a["spearman_r"], 2) == -0.33 and a["spearman_p"] < kay_data.ALPHA_KAY
+    assert round(c["pearson_r"], 3) == 0.365 and c["pearson_p"] < kay_data.ALPHA_KAY
+
+
+def test_tests_reproduce_their_report(df):
+    a = kay_data.arrays(df)
+    row = kay_tests.all_tests(a["aphantasia"][0], a["control"][0], a["aphantasia"][1], a["control"][1])
+    for dv, reported in kay_tests.KAY_REPORTED.items():
+        assert tuple(round(row[f"{dv}_d_{ang}"], 2) for ang in kay_data.ANGLES) == reported["by_angle_d"]
+        for eff in ("group", "angle", "interaction"):
+            assert abs(row[f"{dv}_{eff}_F"] / reported[eff][0] - 1) < 0.01

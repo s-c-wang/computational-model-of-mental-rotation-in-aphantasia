@@ -1,0 +1,23 @@
+[random s_jit 19] 1024 settings
+
+1. Centre independence (parameters outside the first, hand-centred box; 6 searched):
+   0 outside: n =    2, all four signs 100.0%
+   1 outside: n =   18, all four signs 100.0%
+   2 outside: n =  104, all four signs  94.2%
+   3 outside: n =  254, all four signs  97.6%
+   4 outside: n =  326, all four signs  95.1%
+   5 outside: n =  256, all four signs  98.8%
+   6 outside: n =   64, all four signs 100.0%
+   far (5 or 6 of 6 outside): n = 320, all four signs 99.1%
+   near (at most 2 outside):        n = 124, all four signs 95.2%
+
+2. Settings lacking a group difference: 3
+   #647: ability_mean 0.52, ability_sd 0.97, reliance_mean 0.56, reliance_sd 3.98, unreliability_mean 1.41, unreliability_sd 1.56 -> RT gap +1026 ms, accuracy gap -0.007
+   #775: ability_mean 0.57, ability_sd 0.16, reliance_mean 2.23, reliance_sd 2.82, unreliability_mean 2.22, unreliability_sd 4.02 -> RT gap +1220 ms, accuracy gap -0.002
+   #807: ability_mean 0.67, ability_sd 2.06, reliance_mean 1.29, reliance_sd 0.65, unreliability_mean 1.44, unreliability_sd 0.38 -> RT gap +644 ms, accuracy gap -0.006
+
+3. Kay-pattern settings with both b within Kay +/- 2 SE (aph [-352, -44], ctl [159, 455] ms): 18 of 993
+   their b_ctl: median +170 (range +160 to +184); b_aph median -118; RT gap median 733 ms (Kay 513)
+
+4. Settings without the aphantasia correlation (r >= 0): 16; their ability_sd at most 0.56
+   Settings without the controls' correlation (r <= 0): 12; their unreliability_mean at least 1.07

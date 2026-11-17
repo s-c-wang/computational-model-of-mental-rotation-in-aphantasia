@@ -1,0 +1,63 @@
+[vertical_s25] Kay et al.'s (2024) tests of the group differences, applied to each simulated experiment
+
+Check on Kay et al.'s data (recomputed | reported):
+   rt  group       F   13.45 |   13.45   partial eta2 0.06 | 0.06   p <.001
+   rt  angle       F  501.85 |  506.70   partial eta2 0.72 | 0.72   p <.001
+   rt  interaction F   14.62 |   14.64   partial eta2 0.07 | 0.07   p <.001
+   rt  by angle    d +0.22|0.22  +0.29|0.29  +0.62|0.62  +0.77|0.77   Bonferroni p 1.000|1  1.000|1  <.001|<.001  <.001|<.001
+   rt  difference over all angles +350.640
+   acc group       F   22.79 |   22.79   partial eta2 0.10 | 0.10   p <.001
+   acc angle       F  144.86 |  144.87   partial eta2 0.42 | 0.43   p <.001
+   acc interaction F    4.89 |    4.89   partial eta2 0.02 | 0.02   p 0.002
+   acc by angle    d +0.32|0.32  +0.58|0.58  +0.72|0.72  +0.71|0.71   Bonferroni p 0.730|0.716  0.002|0.002  <.001|<.001  <.001|<.001
+   acc difference over all angles +0.087
+
+1000 simulated experiments (kay_speed_spread). Reproduces = same outcome as Kay's at alpha = 0.05 (significant in Kay's direction, or not significant where Kay's was not).
+
+RT:
+   group difference over all angles: model +549.303 [+373.589, +711.240]; Kay +350.640 (at the 0.8th percentile)
+   group       Kay F   13.45 (sig)   model F +39.900 [+18.955, +70.719]   partial eta2 0.17 (Kay 0.06)   significant in 100.0%   reproduces Kay in 100.0%
+   angle       Kay F  501.85 (sig)   model F +415.093 [+335.622, +501.842]   partial eta2 0.68 (Kay 0.72)   significant in 100.0%   reproduces Kay in 100.0%
+   interaction Kay F   14.62 (sig)   model F +0.543 [+0.043, +4.556]   partial eta2 0.00 (Kay 0.07)   significant in 10.1%   reproduces Kay in 5.0%
+   at   0 deg  Kay d +0.22 (ns  )   model d +0.794 [+0.594, +1.010]   difference +549.246 (Kay +160.698)   reproduces Kay in 0.1%
+   at  50 deg  Kay d +0.29 (ns  )   model d +0.796 [+0.563, +1.027]   difference +550.021 (Kay +215.086)   reproduces Kay in 0.2%
+   at 100 deg  Kay d +0.62 (sig+)   model d +0.796 [+0.507, +1.095]   difference +550.139 (Kay +455.209)   reproduces Kay in 98.8%
+   at 150 deg  Kay d +0.77 (sig+)   model d +0.798 [+0.424, +1.169]   difference +552.660 (Kay +571.568)   reproduces Kay in 96.3%
+   difference larger at 150 than at 0 deg: model in 48.9% (Kay: +410.870)
+
+accuracy:
+   group difference over all angles: model +0.109 [+0.088, +0.129]; Kay +0.087 (at the 1.7th percentile)
+   group       Kay F   22.79 (sig)   model F +110.932 [+65.587, +178.480]   partial eta2 0.36 (Kay 0.10)   significant in 100.0%   reproduces Kay in 100.0%
+   angle       Kay F  144.86 (sig)   model F +242.177 [+200.727, +290.933]   partial eta2 0.55 (Kay 0.42)   significant in 100.0%   reproduces Kay in 100.0%
+   interaction Kay F    4.89 (sig)   model F +24.908 [+13.624, +40.467]   partial eta2 0.11 (Kay 0.02)   significant in 100.0%   reproduces Kay in 100.0%
+   at   0 deg  Kay d +0.32 (ns  )   model d +0.616 [+0.463, +0.773]   difference +0.057 (Kay +0.048)   reproduces Kay in 2.0%
+   at  50 deg  Kay d +0.58 (sig+)   model d +0.996 [+0.745, +1.284]   difference +0.092 (Kay +0.087)   reproduces Kay in 100.0%
+   at 100 deg  Kay d +0.72 (sig+)   model d +1.386 [+1.038, +1.750]   difference +0.127 (Kay +0.107)   reproduces Kay in 100.0%
+   at 150 deg  Kay d +0.71 (sig+)   model d +1.771 [+1.336, +2.224]   difference +0.162 (Kay +0.106)   reproduces Kay in 100.0%
+   difference larger at 150 than at 0 deg: model in 100.0% (Kay: +0.059)
+
+All 14 outcomes reproduced at once in 0.0% of experiments.
+
+Size tests (two-sided Monte Carlo p of Kay's value among the simulated experiments; p < .05 rejects the model on that statistic; the smallest possible p is .002):
+   RT difference, all angles        Kay  +350.640   model  +549.303 [+373.589, +711.240]   p 0.018   REJECTED
+   RT difference, 100-150           Kay  +513.389   model  +549.355 [+326.535, +771.453]   p 0.745
+   accuracy difference, all angles  Kay    +0.087   model    +0.109 [+0.088, +0.129]   p 0.036   REJECTED
+   accuracy difference, 100-150     Kay    +0.107   model    +0.145 [+0.117, +0.172]   p 0.010   REJECTED
+   aphantasia r, Spearman           Kay    -0.330   model    -0.253 [-0.429, -0.063]   p 0.454
+   controls r, Pearson              Kay    +0.365   model    +0.204 [+0.003, +0.377]   p 0.078
+   aphantasia b                     Kay  -197.974   model  -201.453 [-368.879, -50.028]   p 0.947
+   controls b                       Kay  +307.318   model  +162.801 [+2.267, +309.146]   p 0.054
+   rt group F                       Kay   +13.454   model   +39.900 [+18.955, +70.719]   p 0.008   REJECTED
+   rt angle F                       Kay  +501.854   model  +415.093 [+335.622, +501.842]   p 0.052
+   rt interaction F                 Kay   +14.616   model    +0.543 [+0.043, +4.556]   p 0.002   REJECTED
+   rt d at 0                        Kay    +0.218   model    +0.794 [+0.594, +1.010]   p 0.002   REJECTED
+   rt d at 50                       Kay    +0.291   model    +0.796 [+0.563, +1.027]   p 0.002   REJECTED
+   rt d at 100                      Kay    +0.616   model    +0.796 [+0.507, +1.095]   p 0.252
+   rt d at 150                      Kay    +0.774   model    +0.798 [+0.424, +1.169]   p 0.899
+   acc group F                      Kay   +22.786   model  +110.932 [+65.587, +178.480]   p 0.002   REJECTED
+   acc angle F                      Kay  +144.865   model  +242.177 [+200.727, +290.933]   p 0.002   REJECTED
+   acc interaction F                Kay    +4.893   model   +24.908 [+13.624, +40.467]   p 0.002   REJECTED
+   acc d at 0                       Kay    +0.320   model    +0.616 [+0.463, +0.773]   p 0.002   REJECTED
+   acc d at 50                      Kay    +0.583   model    +0.996 [+0.745, +1.284]   p 0.002   REJECTED
+   acc d at 100                     Kay    +0.719   model    +1.386 [+1.038, +1.750]   p 0.002   REJECTED
+   acc d at 150                     Kay    +0.714   model    +1.771 [+1.336, +2.224]   p 0.002   REJECTED
