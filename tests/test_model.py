@@ -1,22 +1,36 @@
-"""The model's stated properties (model.py, stats.py, rotation_stage.py), checked directly."""
+"""The model's stated properties (model.py, population.py, stats.py, rotation_stage.py), checked directly."""
 import numpy as np
 
-from mrmodel import model, rotation_stage, stats
+from mrmodel import model, population, rotation_stage, stats
 
 CAL = {"c": 0.25, "delta_mu": 0.2}
 
 
-def test_ability_one_gives_the_plain_evidence():
+def test_the_drift_is_the_evidence_at_face_value():
+    """k = 0: the drift is the evidence divided by D_REF, whatever the route's discriminability d."""
     for f in np.linspace(0.0, 0.6, 61):
         z = (f - CAL["c"]) / CAL["delta_mu"]
-        assert np.isclose(model.drift_spatial(f, CAL, 2.0, ability=1.0), z / 2.0, rtol=0, atol=1e-12)
+        for d in (0.5, 2.0, 5.0):
+            assert np.isclose(model.drift_spatial(f, CAL, d, ability=1.0), z / model.D_REF, rtol=0, atol=1e-12)
+            assert np.isclose(model.drift_visual(f, CAL, d), z / model.D_REF, rtol=0, atol=1e-12)
+
+
+def test_the_first_versions_drift_form():
+    """k = 1 (the paper's first version, git tag v1-nov2026): the evidence divided by the route's discriminability."""
+    z = (0.4 - CAL["c"]) / CAL["delta_mu"]
+    assert np.isclose(model.drift_visual(0.4, CAL, 2.0, exponent=1.0, scale=1.0), z / 2.0, rtol=0, atol=1e-12)
+
+
+def test_settings_default_to_the_model():
+    s = population.Setting.from_params(dict.fromkeys(population.PARAMETERS, 1.0))
+    assert s.drift_exponent == 0.0 and s.drift_scale == model.D_REF ** -1.0 == 1 / model.D_REF
 
 
 def test_ability_scales_the_class_mean_not_the_scatter():
     f1, f2 = 0.40, 0.42                                     # two readings on the same side of the criterion
     for g in (0.5, 1.0, 4.0):
         step = model.drift_spatial(f2, CAL, 2.0, g) - model.drift_spatial(f1, CAL, 2.0, g)
-        assert np.isclose(step, (f2 - f1) / CAL["delta_mu"] / 2.0)
+        assert np.isclose(step, (f2 - f1) / CAL["delta_mu"] / model.D_REF)
     assert model.drift_spatial(0.40, CAL, 2.0, 4.0) > model.drift_spatial(0.40, CAL, 2.0, 1.0) > 0
 
 

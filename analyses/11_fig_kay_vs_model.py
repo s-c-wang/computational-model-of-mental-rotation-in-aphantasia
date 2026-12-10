@@ -1,14 +1,17 @@
 """
-11_fig_kay_vs_model.py -- the two panels of the paper's comparison figure (Results, Figure 2; seconds): Kay et al.'s
-(2024) participants and one typical simulated experiment of the same size, drawn identically.
+11_fig_kay_vs_model.py -- the paper's comparison figure (Results, Figure 2; under a minute): Kay et al.'s (2024)
+participants and one typical simulated experiment of the same size, drawn identically.
 
-    kay_vs_model_rainclouds.pdf   RT (top) and accuracy (bottom) by angle: a raincloud per group and angle (half violin,
-                                  box, participants), the group means joined across angles
-    kay_vs_model_corr.pdf         mean correct RT against accuracy, 100-150 deg, a regression line and 95% band per group
+    kay_vs_model.pdf   a row per data set under its heading (Kay et al.'s, then the model's), each with three panels:
+                       mean correct RT and accuracy by angle (a raincloud per group and angle: half violin, box,
+                       participants; the group means joined across angles), and accuracy against mean correct RT over
+                       100-150 deg (per group a regression line with its 95% band). The rows share each column's value
+                       axes. Above the first row, what each column shows in Kay et al.'s data.
 
-The simulated experiment is the typical one of the 1000 (experiments.typical_rep, kay_speed_spread), taken from the
-saved comparison stage and passed through the fitted rotation stage. The figure in the paper places the two panels
-side by side. The dots' horizontal jitter and the bootstrapped band are seeded, so reruns are identical.
+No grid lines; the group means, the regression lines and the legend's text share the groups' colors. The simulated
+experiment is the typical one of the 1000 (experiments.typical_rep, kay_speed_spread), taken from the saved
+comparison stage and passed through the fitted rotation stage. The dots' horizontal jitter and the bootstrapped band
+are seeded, so reruns are identical.
 
     python analyses/11_fig_kay_vs_model.py
 """
@@ -26,10 +29,23 @@ from mrmodel.paths import FIGURES, RESULTS  # noqa: E402
 from mrmodel.population import GROUPS  # noqa: E402
 
 LEVEL = 25
-KAY_COLOR = {"Aphantasia": "#00BFC4", "Controls": "#F8766D"}     # Kay et al.'s own colours
-MEAN_COLOR = {"Aphantasia": "#007A7D", "Controls": "#B23A30"}
+KAY_COLOR = {"Aphantasia": "#00BFC4", "Controls": "#F8766D"}     # Kay et al.'s own colors
 LABEL = {"aphantasia": "Aphantasia", "control": "Controls"}
 SEED = 0
+SIZE = {"heading": 20, "statement": 17, "label": 16, "tick": 15, "legend": 18}     # text sizes (pt)
+PANEL = (3.25, 2.6)                                               # each panel's width and height (inches)
+ROWS = ("1. Empirical results (Kay et al., 2024)", "2. Simulated results (Our model of mental rotation)")
+LEGEND = {"Aphantasia": "Aphantasia", "Controls": "Control"}
+# above each column of the first row, what Kay et al.'s data show there: lines of (text, group whose color it takes)
+STATEMENTS = (
+    ((("RT increases with angle", None),),
+     ((r"RT$_{\mathrm{aphantasia}}$", "Aphantasia"), (" > ", None), (r"RT$_{\mathrm{control}}$", "Controls"))),
+    ((("Accuracy decreases with angle", None),),
+     ((r"Accuracy$_{\mathrm{aphantasia}}$", "Aphantasia"), (" > ", None),
+      (r"Accuracy$_{\mathrm{control}}$", "Controls"))),
+    ((("Classic speed-accuracy tradeoff", None),),
+     (("for ", None), ("Control", "Controls"), (", but not ", None), ("Aphantasia", "Aphantasia"))),
+)
 
 
 def typical_experiment():
@@ -66,7 +82,9 @@ def raincloud(ax, df, y, bw):
     base of each cloud joined across angles."""
     import matplotlib.collections as mc
     import matplotlib.colors as mcolors
+    import matplotlib.pyplot as plt
     import ptitprince as pt
+    plt.sca(ax)                     # ptitprince draws its legend on pyplot's current axes; it is removed below
     np.random.seed(SEED)            # the dots' horizontal jitter comes from numpy's global generator
     pt.RainCloud(x="rotation_angle", y=y, hue="Group_label", hue_order=["Aphantasia", "Controls"],
                  data=df, palette=KAY_COLOR, bw=bw, width_viol=0.6, ax=ax, orient="v", alpha=0.65,
@@ -96,56 +114,93 @@ def raincloud(ax, df, y, bw):
         if len(xs) != len(angles):
             continue
         ys = [means[(grp, a)] for a in angles]
-        ax.plot(xs, ys, "-", color=MEAN_COLOR[grp], lw=2, zorder=25)
-        ax.scatter(xs, ys, s=45, color=MEAN_COLOR[grp], edgecolor="white", linewidth=1.2, zorder=26)
+        ax.plot(xs, ys, "-", color=KAY_COLOR[grp], lw=2, zorder=25)
+        ax.scatter(xs, ys, s=45, color=KAY_COLOR[grp], edgecolor="white", linewidth=1.2, zorder=26)
     ax.set_xlim(ax.get_xlim()[0], x_right + 0.08)     # the mirrored clouds reach past seaborn's limit
     if ax.get_legend() is not None:
         ax.get_legend().remove()
 
 
-def fig_rainclouds(kay, sim, path):
+def finish(ax, xlabel, ylabel):
+    """A panel's axes: no grid lines, the left and bottom axes only, its own axis labels and tick labels."""
+    ax.grid(False)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.set_xlabel(xlabel, fontsize=SIZE["label"])
+    ax.set_ylabel(ylabel, fontsize=SIZE["label"])
+    ax.tick_params(labelsize=SIZE["tick"], labelleft=True, labelbottom=True)
+
+
+def regression(ax, df):
+    """Accuracy against mean correct RT over 100-150 deg, a dot per participant, and per group a regression line with
+    its 95% band (bootstrapped, seeded); returns the RTs drawn."""
+    import seaborn as sns
+    w = df[df.rotation_angle.isin(kay_data.WINDOW)].groupby(["subject", "Group_label"], as_index=False)[
+        ["RT", "accuracy"]].mean()
+    for grp in ("Aphantasia", "Controls"):
+        sns.regplot(data=w[w.Group_label == grp], x="RT", y="accuracy", ci=95, seed=SEED, color=KAY_COLOR[grp],
+                    scatter_kws={"alpha": 0.65, "s": 32}, line_kws={"lw": 2}, ax=ax)
+    return w.RT.to_numpy()
+
+
+def statement(ax, lines, top):
+    """Text centered above a panel, its first line's top at `top` (axes fraction) so the columns' lines align, each
+    line built of pieces in the ink or in a group's color."""
+    import matplotlib.pyplot as plt
+    from matplotlib.offsetbox import AnchoredOffsetbox, HPacker, TextArea, VPacker
+    ink = plt.rcParams["text.color"]
+    rows = [HPacker(children=[TextArea(text, textprops={"color": KAY_COLOR[g] if g else ink,
+                                                        "fontsize": SIZE["statement"]}) for text, g in line],
+                    align="baseline", pad=0, sep=0) for line in lines]
+    ax.add_artist(AnchoredOffsetbox(loc="upper center", child=VPacker(children=rows, align="center", pad=0, sep=6),
+                                    pad=0, borderpad=0, frameon=False, bbox_to_anchor=(0.5, top),
+                                    bbox_transform=ax.transAxes))
+
+
+def figure(kay, sim, path):
+    """Figure 2: a row per data set under its heading, a column per view (RT by angle, accuracy by angle, accuracy
+    against RT), and above the first row what each column shows in Kay et al.'s data; the rows share each column's
+    value axes, so the two data sets read on the same scales."""
     import matplotlib.pyplot as plt
     import seaborn as sns
+    from matplotlib import font_manager
     from matplotlib.lines import Line2D
-    sns.set(style="whitegrid")
-    fig, axes = plt.subplots(2, 2, figsize=(13, 9), sharey="row")
-    for col, (df, title) in enumerate(((kay, "Kay et al. (2024)"), (sim, "Our model: one simulated experiment"))):
-        raincloud(axes[0, col], df, "RT", "silverman")
-        raincloud(axes[1, col], df, "accuracy", 0.27)
-        axes[0, col].set_title(title, fontsize=13)
-        for row, ylab in ((0, "Mean correct RT (ms)"), (1, "Accuracy")):
-            ax = axes[row, col]
-            ax.set_xlabel("Angle of rotation (deg)" if row == 1 else "", fontsize=11)
-            ax.set_ylabel(ylab if col == 0 else "", fontsize=11)
-            ax.tick_params(labelsize=10)
-    handles = [Line2D([0], [0], color=MEAN_COLOR[g], marker="o", lw=2, markeredgecolor="white",
-                      label=f"{g} (mean)") for g in ("Aphantasia", "Controls")]
-    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=11)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(path, dpi=200)
-    plt.close(fig)
-
-
-def fig_rt_acc(kay, sim, path):
-    import matplotlib.pyplot as plt
-    import seaborn as sns
-    sns.set(style="whitegrid")
-    fig, axes = plt.subplots(1, 2, figsize=(13, 5.4), sharex=True, sharey=True)
-    for ax, (df, title) in zip(axes, ((kay, "Kay et al. (2024)"), (sim, "Our model: one simulated experiment"))):
-        w = df[df.rotation_angle.isin(kay_data.WINDOW)].groupby(["subject", "Group_label"], as_index=False)[
-            ["RT", "accuracy"]].mean()
-        for grp in ("Aphantasia", "Controls"):
-            d = w[w.Group_label == grp]
-            r = np.corrcoef(d.RT, d.accuracy)[0, 1]
-            sns.regplot(data=d, x="RT", y="accuracy", ci=95, seed=SEED, color=KAY_COLOR[grp],
-                        scatter_kws={"alpha": 0.65, "s": 32}, line_kws={"lw": 2},
-                        label=f"{grp} (r = {r:+.2f})", ax=ax)
-        ax.set_title(title, fontsize=13)
-        ax.set_xlabel("Mean correct RT, 100-150° (ms)", fontsize=11)
-        ax.set_ylabel("Accuracy, 100-150°", fontsize=11)
-        ax.tick_params(labelsize=10)
-        ax.legend(title="Group", loc="lower right", frameon=True, fontsize=10, title_fontsize=10)
-    fig.tight_layout()
+    sns.set(style="ticks")
+    sans = font_manager.findfont(font_manager.FontProperties(family=["sans-serif"]))
+    face = font_manager.FontProperties(fname=sans).get_name()     # the text's typeface: Arial where installed
+    plt.rcParams.update({"mathtext.fontset": "custom", "mathtext.rm": face, "mathtext.it": f"{face}:italic",
+                         "mathtext.bf": f"{face}:bold"})            # the statements' subscripts in the same typeface
+    (w, h), left, gap_x, right = PANEL, 1.05, 1.05, 0.2
+    heading, statements, below = 0.6, 0.95, 1.0                    # inches
+    above = (heading + statements, heading)                        # the space above each row's panels
+    width, height = left + 3 * w + 2 * gap_x + right, sum(above) + 2 * (h + below)
+    fig = plt.figure(figsize=(width, height))
+    axes = np.empty((2, 3), dtype=object)
+    rts, middles, top = [], [], height
+    for r, (df, title) in enumerate(zip((kay, sim), ROWS)):
+        y0 = top - above[r] - h                                    # the bottom of the row's panels
+        for c in range(3):
+            axes[r, c] = fig.add_axes(((left + c * (w + gap_x)) / width, y0 / height, w / width, h / height),
+                                      sharex=axes[0, c] if r and c == 2 else None, sharey=axes[0, c] if r else None)
+        middles.append((top - 0.5 * heading) / height)
+        fig.text(0.1 / width, middles[-1], title, fontsize=SIZE["heading"], fontweight="bold", va="center")
+        raincloud(axes[r, 0], df, "RT", "silverman")
+        raincloud(axes[r, 1], df, "accuracy", 0.27)
+        rts.append(regression(axes[r, 2], df))
+        finish(axes[r, 0], "Angle of rotation (deg)", "RT (ms)")
+        finish(axes[r, 1], "Angle of rotation (deg)", "Accuracy")
+        finish(axes[r, 2], "RT (ms)", "Accuracy")
+        top = y0 - below
+    for ax, lines in zip(axes[0], STATEMENTS):
+        statement(ax, lines, top=1 + (statements - 0.12) / h)    # just below the heading
+    lo, hi = axes[0, 0].get_ylim()         # RT ticks every 1000 ms; on accuracy against RT only within the data
+    axes[0, 0].set_yticks(np.arange(np.ceil(lo / 1000), np.floor(hi / 1000) + 1) * 1000)
+    rts = np.concatenate(rts)
+    axes[0, 2].set_xticks(np.arange(np.ceil(rts.min() / 1000), np.floor(rts.max() / 1000) + 1) * 1000)
+    handles = [Line2D([0], [0], color=KAY_COLOR[g], marker="o", ms=9, lw=2, markeredgecolor="white", label=LEGEND[g])
+               for g in ("Aphantasia", "Controls")]
+    fig.legend(handles=handles, loc="center right", bbox_to_anchor=((width - right) / width, middles[1]), ncol=2,
+               frameon=False, fontsize=SIZE["legend"], labelcolor="linecolor")   # beside the second row's heading
     fig.savefig(path, dpi=200)
     plt.close(fig)
 
@@ -155,10 +210,9 @@ def main():
     sim, i, row = typical_experiment()
     kay = kay_long()
     FIGURES.mkdir(parents=True, exist_ok=True)
-    fig_rainclouds(kay, sim, FIGURES / "kay_vs_model_rainclouds.pdf")
-    fig_rt_acc(kay, sim, FIGURES / "kay_vs_model_corr.pdf")
+    figure(kay, sim, FIGURES / "kay_vs_model.pdf")
     print(f"typical experiment #{i}: aphantasia Spearman {row.spearman_aph:+.2f}, controls Pearson "
-          f"{row.pearson_ctl:+.2f} -> wrote kay_vs_model_rainclouds.pdf, kay_vs_model_corr.pdf in {FIGURES}")
+          f"{row.pearson_ctl:+.2f} -> wrote kay_vs_model.pdf in {FIGURES}")
 
 
 if __name__ == "__main__":

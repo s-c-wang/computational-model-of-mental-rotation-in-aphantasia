@@ -1,5 +1,5 @@
 """
-render.py -- the renderer behind the visual route: a posed cube figure drawn as a grey image.
+render.py -- the renderer behind the visual route: a posed cube figure drawn as a gray image.
 
 One directional light fixed in the world and a uniform ambient fill, an exact cast shadow (each shadow ray tested
 against every cube, slab method), the cubes' outlines, and 2x supersampling. Each figure is framed by its own
@@ -16,7 +16,7 @@ _DIRS = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0
 
 
 def _unit_faces():
-    """Each face direction -> the face's four corners around the cube's centre."""
+    """Each face direction -> the face's four corners around the cube's center."""
     out = {}
     for d in _DIRS:
         ax = int(np.argmax(np.abs(d))); o = [i for i in range(3) if i != ax]
@@ -32,7 +32,7 @@ _FACE_OFF = _unit_faces()
 
 
 def faces_from_centers(centers):
-    """Cube centres (N, 3) -> the figure's outer faces: (corners (F, 4, 3), normals (F, 3), each face's cube centre
+    """Cube centers (N, 3) -> the figure's outer faces: (corners (F, 4, 3), normals (F, 3), each face's cube center
     (F, 3)), in the figure's own frame. Faces shared by two cubes are left out."""
     centers = np.asarray(centers, float)
     occ = set(map(tuple, np.rint(centers).astype(int)))
@@ -109,7 +109,7 @@ def _bary(img, zb, p, d):
 
 
 def _fill_flat(img, zb, p, d, val):
-    """Fill a triangle with one grey value."""
+    """Fill a triangle with one gray value."""
     r = _bary(img, zb, p, d)
     if r is None:
         return
@@ -172,7 +172,7 @@ def _draw_line_aa(img, zb, p0, p1, d0, d1, val, hw):
 def render(centers, pose, size, *, elev, azim, light, ambient, diffuse, cast_shadow, shadow_strength, world_radius,
            roll=0, dist=8.0, focal_length=1.0, margin=0.0, bg=0.0, supersample=2, edges=True, edge_value=0.10,
            edge_width=None):
-    """A cube figure (centres in its own frame, posed by the 3x3 `pose`) as a (size x size) image in [0, 1].
+    """A cube figure (centers in its own frame, posed by the 3x3 `pose`) as a (size x size) image in [0, 1].
 
     The camera looks at the figure's centroid from `dist` bounding-sphere radii (`world_radius`); one light fixed in
     the world (`light`, a direction) gives each face ambient + diffuse * cos(angle to the light), dimmed by

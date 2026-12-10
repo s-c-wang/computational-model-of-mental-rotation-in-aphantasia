@@ -6,7 +6,8 @@ separates same from mirror trials than the visual route, per figure and imprecis
     right  rainclouds of each route's d' over the 42 figures at every level (cloud = smoothed distribution, box =
            quartiles, dots = the figures), the route medians joined across levels
 
-Prints the median of d_S / d_I over figures at each level. Writes figures/d_prime_ratio.pdf.
+No grid lines, the left and bottom axes only, as in Figure 2. Prints the median of d_S / d_I over figures at each
+level. Writes figures/d_prime_ratio.pdf.
 
     python analyses/14_fig_d_prime.py
 """
@@ -16,14 +17,14 @@ from mrmodel import plotting
 from mrmodel.files import read_csv_frozen
 from mrmodel.paths import FIGURES, RESULTS
 
-SURFACE, INK, MUTED, GRID = "#ffffff", "#0b0b0b", "#898781", "#e1e0d9"
-# The routes as the preprint's figure labels them (state = spatial, image = visual), with their colours and legend
+SURFACE, INK, MUTED, AXIS = "#ffffff", "#0b0b0b", "#898781", "#262626"   # AXIS: the axes and ticks, as in Figure 2
+# The routes as the preprint's figure labels them (state = spatial, image = visual), with their colors and legend
 # entries. The plotting library draws the clouds in the alphabetical order of these labels, so they also decide which
-# route's cloud is on top where they overlap; with them the figure reproduces the preprint's pixel for pixel.
+# route's cloud is on top where they overlap, as in the preprint's figure.
 PLOT_LABEL = {"spatial": "state", "visual": "image"}
 ROUTES = (("state", "#1762be", "state route  $d_S$"), ("image", "#c85e07", "image route  $d_I$"))
-CLOUD_BW = "silverman"                                   # the clouds' smoothing; they only summarise the dots
-LEFT_COLORS = ("#3300b5", "#6c47ca", "#9980da", "#baa8e6")   # one opaque colour per level, lighter = larger s_jit
+CLOUD_BW = "silverman"                                   # the clouds' smoothing; they only summarize the dots
+LEFT_COLORS = ("#3300b5", "#6c47ca", "#9980da", "#baa8e6")   # one opaque color per level, lighter = larger s_jit
 LEFT_RING = 0.5
 FONT = {"axis_label": 15, "ticks": 12, "legend": 12}
 
@@ -65,12 +66,13 @@ def route_rainclouds(ax, d, order):
 
 
 def _style(ax):
+    """No grid lines; the left and bottom axes only, with their ticks."""
     ax.set_facecolor(SURFACE)
-    ax.tick_params(colors=MUTED, labelsize=FONT["ticks"])
-    for sp in ax.spines.values():
-        sp.set_color(GRID)
-    ax.grid(color=GRID, lw=0.6, alpha=0.7)
-    ax.set_axisbelow(True)
+    ax.grid(False)
+    ax.tick_params(colors=AXIS, labelsize=FONT["ticks"])
+    for side, sp in ax.spines.items():
+        sp.set_visible(side in ("left", "bottom"))
+        sp.set_color(AXIS)
 
 
 def main():

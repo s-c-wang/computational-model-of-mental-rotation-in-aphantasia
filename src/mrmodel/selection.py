@@ -9,15 +9,18 @@ the setting with the highest score
                would show given Kay et al.'s RT spread, r = b / SD(RT), using b from stage 3; the product of the two;
                divided by the pool's highest
     magnitude  the mean closeness to Kay et al. of the RT gap, the two b and the accuracy gap (stage 3): 1 at Kay's
-               value, 0.5 at the edge of the band (+/- 2 SE; accuracy +/- .05), 0 at twice that distance
+               value, 0.5 at the edge of the band (+/- 2 SE; accuracy +/- .05), 0 at twice that distance. These are
+               the comparison stage's values; for the accuracy gap that is before the rotation stage's error factor,
+               which shrinks it (criteria.py)
 
 The chosen setting is then simulated at Kay et al.'s N with five fixed seeds (101-105), as a check.
 """
 import numpy as np
 
 from . import criteria, detection
+from .kay_data import (KAY_ACC_GAP, KAY_B_APH, KAY_B_APH_SE, KAY_B_CTL, KAY_B_CTL_SE, KAY_N, KAY_RT_GAP,
+                       KAY_RT_GAP_SE, WINDOW)
 from .population import GROUPS, PARAMETERS, Setting, simulate_group
-from .search import KAY_N
 
 WEIGHTS = {"detection": 0.6, "magnitude": 0.4}
 CHECK_SEEDS = (101, 102, 103, 104, 105)
@@ -46,10 +49,10 @@ def score(pool, kay):
     d["p_both"] = d["p_aph"] * d["p_ctl"]
     d["s_detection"] = d["p_both"] / max(float(d["p_both"].max()), 1e-12)
     k = criteria.BAND_SE
-    d["s_rt_gap"] = _closeness(d["asym_rt_gap"], criteria.KAY_RT_GAP, k * criteria.KAY_RT_GAP_SE)
-    d["s_b_aph"] = _closeness(d["asym_b_aph"], criteria.KAY_B_APH, k * criteria.KAY_B_APH_SE)
-    d["s_b_ctl"] = _closeness(d["asym_b_ctl"], criteria.KAY_B_CTL, k * criteria.KAY_B_CTL_SE)
-    d["s_acc_gap"] = _closeness(d["asym_acc_gap"], criteria.KAY_ACC_GAP, criteria.ACC_GAP_TOL)
+    d["s_rt_gap"] = _closeness(d["asym_rt_gap"], KAY_RT_GAP, k * KAY_RT_GAP_SE)
+    d["s_b_aph"] = _closeness(d["asym_b_aph"], KAY_B_APH, k * KAY_B_APH_SE)
+    d["s_b_ctl"] = _closeness(d["asym_b_ctl"], KAY_B_CTL, k * KAY_B_CTL_SE)
+    d["s_acc_gap"] = _closeness(d["asym_acc_gap"], KAY_ACC_GAP, criteria.ACC_GAP_TOL)
     d["s_magnitude"] = d[["s_rt_gap", "s_b_aph", "s_b_ctl", "s_acc_gap"]].mean(axis=1)
     d["score"] = WEIGHTS["detection"] * d["s_detection"] + WEIGHTS["magnitude"] * d["s_magnitude"]
     return d.sort_values("score", ascending=False).reset_index(drop=True)
@@ -62,8 +65,8 @@ def check(bank, s_jit, params, seeds=CHECK_SEEDS, n=None):
     out = {k: [] for k in ("r_aph", "r_ctl", "rt_gap", "acc_gap", "b_aph", "b_ctl")}
     for s in seeds:
         rng = np.random.default_rng(s)
-        aph = simulate_group("aphantasia", bank, s_jit, setting, criteria.WINDOW, n or KAY_N["aphantasia"], rng)
-        ctl = simulate_group("control", bank, s_jit, setting, criteria.WINDOW, n or KAY_N["control"], rng)
+        aph = simulate_group("aphantasia", bank, s_jit, setting, WINDOW, n or KAY_N["aphantasia"], rng)
+        ctl = simulate_group("control", bank, s_jit, setting, WINDOW, n or KAY_N["control"], rng)
         out["r_aph"].append(-criteria.minus_r_aph(aph))
         out["r_ctl"].append(criteria.r_ctl(ctl))
         out["rt_gap"].append(criteria.rt_gap(aph, ctl))

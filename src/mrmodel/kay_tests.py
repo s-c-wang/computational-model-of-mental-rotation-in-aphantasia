@@ -1,13 +1,14 @@
 """
 kay_tests.py -- Kay et al.'s (2024, section 3.1) tests of the group differences, for their data and for any simulated
-experiment (as Wilson & Collins, 2019, recommend: analyse simulated data exactly as the real data were).
+experiment (as Wilson & Collins, 2019, recommend: analyze simulated data exactly as the real data were).
 
 RT and accuracy, each: a mixed ANOVA on each participant's mean per angle, group (between) x angle (0/50/100/150,
 within): the group effect, the angle effect (Type III, the unweighted means of the two unequal groups) and their
 interaction (F, p, partial eta^2; no sphericity correction, as Kay et al. report F(3, 588)). Then the group difference
-at each angle as JASP's post hoc tests compute it: Cohen's d and t with one SD pooled over the 8 group x angle cells
-(df = N - 2), Bonferroni-corrected over the 28 pairwise comparisons of those cells. On Kay et al.'s data this gives
-their d exactly (.22/.29/.62/.77 RT, .32/.58/.72/.71 accuracy), their p, and their F within 1%.
+at each angle as JASP's post hoc tests compute it (Kay et al. used JASP): Cohen's d and t with one SD pooled over the 8
+group x angle cells, Satterthwaite's degrees of freedom for that SD, Bonferroni-corrected over the 28 pairwise
+comparisons of those cells. On Kay et al.'s data this gives their d (.22/.29/.62/.77 RT, .32/.58/.72/.71 accuracy) and
+their p exactly, and their F within 0.2% except the RT angle effect's (501.9; they report 506.7).
 
 An experiment reproduces one of Kay et al.'s outcomes at alpha = .05 if it is significant in the same direction where
 theirs was, and not significant where theirs was not. The size test (Palminteri et al., 2017) asks whether Kay et al.'s
@@ -21,13 +22,6 @@ from .kay_data import ANGLES
 
 ALPHA = 0.05
 N_PAIRS = 28                      # pairwise comparisons among the 8 group x angle cells (Bonferroni)
-# what Kay et al. (2024, section 3.1) report: (F, partial eta^2) per effect; p and d per angle
-KAY_REPORTED = {
-    "rt": {"group": (13.45, .06), "angle": (506.7, .72), "interaction": (14.64, .07),
-           "by_angle_p": (1, 1, "<.001", "<.001"), "by_angle_d": (.22, .29, .62, .77)},
-    "acc": {"group": (22.79, .10), "angle": (144.87, .43), "interaction": (4.89, .02),
-            "by_angle_p": (.716, .002, "<.001", "<.001"), "by_angle_d": (.32, .58, .72, .71)},
-}
 
 
 def mixed_anova(a, c):
@@ -63,11 +57,16 @@ def by_angle(a, c):
     K = a.shape[1]
     var = np.array([[x[:, k].var(ddof=1) for k in range(K)] for x in (a, c)])
     sp = np.sqrt(np.sum((n[:, None] - 1) * var) / (K * (n.sum() - 2)))
+    # sp^2 = (MS_subjects + (K - 1) MS_error) / K; Satterthwaite's degrees of freedom for it
+    df_s, df_e = n.sum() - 2, (n.sum() - 2) * (K - 1)
+    ms_s = K * sum(np.sum((x.mean(axis=1) - x.mean()) ** 2) for x in (a, c)) / df_s
+    ms_e = sum(np.sum((x - x.mean(axis=1, keepdims=True) - x.mean(axis=0) + x.mean()) ** 2) for x in (a, c)) / df_e
+    df = (ms_s + (K - 1) * ms_e) ** 2 / (ms_s ** 2 / df_s + ((K - 1) * ms_e) ** 2 / df_e)
     rows = []
     for k in range(K):
         diff = a[:, k].mean() - c[:, k].mean()
         t = diff / (sp * np.sqrt(1.0 / n[0] + 1.0 / n[1]))
-        p = 2 * sps.t.sf(abs(t), n.sum() - 2)
+        p = 2 * sps.t.sf(abs(t), df)
         rows.append((diff, diff / sp, min(1.0, N_PAIRS * p)))
     return rows
 

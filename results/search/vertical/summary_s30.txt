@@ -1,0 +1,5 @@
+[vertical s_jit 30] the search's screen, 30 participants per group: all four signs in
+   the whole box               14404/16384 = 87.9%
+   the original box            6945/8192 = 84.8%   (the spread of unreliability up to 5; ids below 8192)
+   the added range             7459/8192 = 91.1%   (that spread from 5 to 10)
+shortlist: 50 settings, 29 of them from the added range; 50/50 keep all four signs with 1500 per group

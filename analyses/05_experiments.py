@@ -1,6 +1,6 @@
 """
 05_experiments.py -- 1000 simulated experiments of Kay et al.'s design and size at the representative setting, s_jit 25
-(Results; about 10 min on 8 cores), and at the s_jit 30 setting (supplementary). The rotation stage is fitted to the
+(Results; about 12 min on 8 cores), and at the s_jit 30 setting (supplementary). The rotation stage is fitted to the
 experiments' group means and Kay et al.'s group-level data.
 
 Writes results/experiments/vertical_s<level>_raw.npz (the comparison stage of every experiment), _replicates.csv (Kay et
@@ -14,6 +14,7 @@ import argparse
 import json
 
 from mrmodel import banks, experiments, kay_data
+from mrmodel.model import DRIFT_RECORD
 from mrmodel.population import GROUPS, Setting
 from mrmodel.files import write_csv, write_json
 from mrmodel.paths import RESULTS
@@ -47,7 +48,7 @@ def main():
         summ = experiments.summarize(reps, experiments.kay_reference(kay))
         write_csv(summ, f"{tag}_summary.csv")
         record = {"imprecision": "vertical", "s_jit": level, "setting": chosen["setting"], "params": chosen["params"],
-                  "reps": args.reps, "seed0": experiments.SEED0, "rotation_stage": c,
+                  "drift": DRIFT_RECORD, "reps": args.reps, "seed0": experiments.SEED0, "rotation_stage": c,
                   "window_rt_sd_fitted": fit["window_rt_sd_fitted"], "rt0_sd_fitted": fit["rt0_sd_fitted"],
                   "window_rt_sd_kay": {g: kay["groups"][g]["win_rt_sd"] for g in GROUPS},
                   "comparison_stage_group_means": {g: {"rt": fit["model_rt"][g].tolist(),
@@ -58,7 +59,8 @@ def main():
         s = summ[summ.setting == "kay_speed_spread"].set_index("statistic")
         for k in ("rt_gap", "acc_gap", "spearman_aph", "pearson_ctl", "b_aph", "b_ctl"):
             x = s.loc[k]
-            print(f"   {k:13s} model {x.model_median:+9.3f} [{x.model_lo95:+.3f}, {x.model_hi95:+.3f}]   Kay {x.kay:+.3f}")
+            print(f"   {k:13s} model {x.model_median:+9.3f} [{x.model_lo95:+.3f}, {x.model_hi95:+.3f}]   "
+                  f"Kay {x.kay:+.3f}")
 
 
 if __name__ == "__main__":

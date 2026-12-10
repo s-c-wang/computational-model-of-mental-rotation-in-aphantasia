@@ -12,4 +12,16 @@ signs: aphantasia slower, more accurate, r < 0 in aphantasia, r > 0 in controls 
     1.5 |  95.7% [92.5,  97.6] |     100.0%       100.0%    98.8%    96.5% |   +990 ms  +0.222  -0.57  +0.30
     2.0 |  94.5% [91.0,  96.7] |     100.0%       100.0%   100.0%    94.5% |   +988 ms  +0.222  -0.54  +0.26
 
-check, k = 1 against the partition run on the same settings: all four signs in 98.8% here, 97.3% in the partition; same verdict in 97.7% of settings
+  group medians across settings (mean correct RT in ms, accuracy):
+      k |  RT aph  RT ctl | acc aph acc ctl
+   -2.0 |    1651    1640 |   0.769   0.770
+   -1.5 |    1685    1667 |   0.772   0.774
+   -1.0 |    1704    1648 |   0.778   0.764
+   -0.5 |    1724    1429 |   0.779   0.701
+    0.0 |    1711    1093 |   0.785   0.621
+    0.5 |    1684     830 |   0.787   0.578
+    1.0 |    1655     677 |   0.785   0.559
+    1.5 |    1611     605 |   0.783   0.551
+    2.0 |    1569     566 |   0.776   0.549
+
+check, k = 0 (the model) against the partition run on the same settings: all four signs in 90.2% here, 91.8% in the partition; same verdict in 93.0% of settings

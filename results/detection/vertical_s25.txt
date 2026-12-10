@@ -1,4 +1,4 @@
 [vertical_s25] detection: aphantasia Spearman r < 0 and controls Pearson r > 0, each significant; 1000 simulated experiments, 5000 replications drawn from Kay et al.'s participants
-alpha 0.0125: model aphantasia 0.466, controls 0.341, both 0.161;  Kay replications 0.74 / 0.92 / 0.68
-alpha 0.0500: model aphantasia 0.698, controls 0.551, both 0.390;  Kay replications 0.86 / 0.98 / 0.84
-Pearson's and Spearman's r agree in sign in 99.6% of the experiments (aphantasia) and 99.2% (controls)
+alpha 0.0125: model aphantasia 0.357, controls 0.284, both 0.105;  Kay replications 0.74 / 0.92 / 0.68
+alpha 0.0500: model aphantasia 0.588, controls 0.521, both 0.304;  Kay replications 0.86 / 0.98 / 0.84
+Pearson's and Spearman's r agree in sign in 99.6% of the experiments (aphantasia) and 99.1% (controls)

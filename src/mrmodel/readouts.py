@@ -8,7 +8,7 @@ alignment, and reads both routes' dissimilarities off the same perturbed figure.
     imprecision  one small rigid rotation by an angle ~ N(0, s_jit) degrees, about the vertical axis (the "vertical"
                  imprecision model, the paper's) or about a uniformly random axis (the "random" model, a robustness
                  check).
-    readouts     f_spatial: the posed cube centres, each figure centred and scaled to unit RMS radius, compared cube
+    readouts     f_spatial: the posed cube centers, each figure centered and scaled to unit RMS radius, compared cube
                             by cube (RMS of the difference).
                  f_visual:  the two rendered images, each blurred by a Gaussian of SD 1 pixel, compared pixel by
                             pixel (RMS of the difference).
@@ -16,7 +16,7 @@ alignment, and reads both routes' dissimilarities off the same perturbed figure.
 import numpy as np
 from scipy import ndimage
 
-IMPRECISION_MODELS = ("vertical", "random")
+IMPRECISION_MODELS = ("vertical", "random") # vertical is the one reported in the paper
 
 
 def rotation_z(deg):
@@ -29,16 +29,16 @@ def _rms(a):
     return float(np.sqrt((np.asarray(a, float) ** 2).mean()))
 
 
-def _centre_scale(x):
-    """A point cloud centred on its centroid and scaled to unit RMS radius (orientation untouched)."""
+def _center_scale(x):
+    """A point cloud centered on its centroid and scaled to unit RMS radius (orientation untouched)."""
     xc = np.asarray(x, float); xc = xc - xc.mean(0)
     s = np.sqrt((xc ** 2).sum() / len(xc)) + 1e-12
     return xc / s
 
 
 def f_spatial(points, ref_points):
-    """The spatial route's dissimilarity: posed cube centres compared cube by cube."""
-    return _rms(_centre_scale(points) - _centre_scale(ref_points))
+    """The spatial route's dissimilarity: posed cube centers compared cube by cube."""
+    return _rms(_center_scale(points) - _center_scale(ref_points))
 
 
 def f_visual(image, ref_image):
@@ -78,7 +78,7 @@ def perturbation(s_jit, rng, model):
 
 
 def reference(figure, size):
-    """What every trial of a figure is compared with: its cube centres and its image."""
+    """What every trial of a figure is compared with: its cube centers and its image."""
     return {"points": figure.points, "image": figure.image(size)}
 
 

@@ -4,7 +4,7 @@ kay_data.py -- Kay, Keogh & Pearson's (2024) Shepard-Metzler data, and the summa
 The file is the per-participant summary sheet of their OSF deposit: sex, age and VVIQ, then mean correct RT and
 accuracy at 0/50/100/150 deg, one block per group; there are no trial-level data. It is not redistributed here (see
 DATA.md for how to obtain it). load() applies Kay et al.'s exclusions (overall accuracy below 50%; VVIQ <= 32 for
-aphantasia, > 32 for controls), giving their analysed N of 91 and 107.
+aphantasia, > 32 for controls), giving their analyzed N of 91 and 107.
 
 The within-group correlations are over each participant's mean of the 100 and 150 deg conditions (Kay et al.'s Fig. 4):
 Spearman for aphantasia, Pearson for controls, each tested at alpha = .05 / 4.
@@ -16,12 +16,31 @@ from scipy import stats as sps
 from .paths import DATA
 
 KAY_XLSX = DATA / "external" / "kay2024" / "Shepard-Metzler Task Data.xlsx"
-ANGLES = (0, 50, 100, 150)
-WINDOW = (100, 150)
 GROUPS = ("aphantasia", "control")
 VVIQ_CUT = 32                     # <= 32 aphantasia, > 32 controls
-ALPHA_KAY = 0.05 / 4              # Kay et al.'s Bonferroni-corrected alpha for the correlations
 ACC_DECIMALS = 9                  # accuracies are rounded before ranking, so equal accuracies stay tied
+
+# ---- Kay et al.'s numbers that the code uses; tests/test_kay.py checks them against the data where it can ----------
+# their design
+ANGLES = (0, 50, 100, 150)        # deg
+WINDOW = (100, 150)               # the angles of their within-group correlations
+KAY_N = {"aphantasia": 91, "control": 107}      # participants after exclusions
+KAY_FIGURES = 12                  # figures per participant, each once as 'same' and once as 'mirror' at each angle
+ALPHA_KAY = 0.05 / 4              # their Bonferroni-corrected alpha for the correlations
+# the search's targets (criteria.py): their values over the window, with standard errors
+KAY_RT_GAP, KAY_RT_GAP_SE = 513.0, 114.0         # ms, aphantasia minus controls (Welch SE)
+KAY_B_APH, KAY_B_APH_SE = -198.0, 80.0           # ms, b = r(RT, accuracy) * SD(RT)
+KAY_B_CTL, KAY_B_CTL_SE = +307.0, 79.0           # ms
+KAY_ACC_GAP = 0.107                              # aphantasia minus controls
+KAY_RT_GAP_0 = 161.0                             # ms, the RT gap at 0 deg
+# what they report for their tests (section 3.1): (F, partial eta^2) per effect; p and d per angle. Their shared data
+# reproduce the d and p exactly, and the F within 0.2% except the RT angle effect's: 501.9 from the data, 506.7 reported
+KAY_REPORTED = {
+    "rt": {"group": (13.45, .06), "angle": (506.7, .72), "interaction": (14.64, .07),
+           "by_angle_p": (1, 1, "<.001", "<.001"), "by_angle_d": (.22, .29, .62, .77)},
+    "acc": {"group": (22.79, .10), "angle": (144.87, .43), "interaction": (4.89, .02),
+            "by_angle_p": (.716, .002, "<.001", "<.001"), "by_angle_d": (.32, .58, .72, .71)},
+}
 
 _COLS = ["sex", "age", "vviq"] + [f"rt_{a}" for a in ANGLES] + [f"acc_{a}" for a in ANGLES]
 
@@ -72,8 +91,9 @@ def _slope(y):
 
 
 def _se_b(r, sd, n):
-    """Approximate SE of b = r * SD (delta method, normal data)."""
-    return float(sd * np.sqrt((1 - r ** 2) ** 2 / (n - 1) + r ** 2 / (2 * (n - 1))))
+    """The SE of b = r * SD for bivariate normal data (delta method, with the covariance of r and SD):
+    SD * sqrt((1 - r^2 / 2) / (n - 1)). A simulation at Kay et al.'s r, SD and n gives the same values."""
+    return float(sd * np.sqrt((1 - r ** 2 / 2) / (n - 1)))
 
 
 def summary(df):

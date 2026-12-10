@@ -1,8 +1,8 @@
 [vertical_s25] checks of the rotation stage
 
 1. The error factor's effect on the window correlations (1000 experiments; the rotation stage without speed differences against the comparison stage alone):
-   spearman_aph: median |change| 0.0040, mean 0.0049, max 0.0207; sign changed in 0.0% of experiments
-   pearson_ctl: median |change| 0.0040, mean 0.0046, max 0.0183; sign changed in 0.0% of experiments
+   spearman_aph: median |change| 0.0043, mean 0.0050, max 0.0207; sign changed in 0.0% of experiments
+   pearson_ctl: median |change| 0.0037, mean 0.0045, max 0.0231; sign changed in 0.0% of experiments
 
 2. In Kay et al.'s data: r(RT at 0 deg, slope of RT over 50-150 deg)   [Spearman]   r(intercept, slope)
    aphantasia n =  91:  +0.029  [+0.023]   +0.131

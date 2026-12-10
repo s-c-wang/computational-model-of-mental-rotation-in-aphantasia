@@ -1,7 +1,7 @@
 """
 10_drift_form.py -- the drift-form family v = z / d~^k * d_ref^(k - 1), k from -2 to 2 (Appendix: drift form; about
-1.5 h per run on 8 cores), on the first 256 settings of the s_jit 25 partition, 500 participants per group; and the
-same without the anchor (--no-anchor).
+1.5 h per run on 8 cores), on the first 256 settings of the s_jit 25 partition (all in the original box), 500
+participants per group; and the same without the anchor (--no-anchor). The model is k = 0.
 
 Writes results/drift_form/vertical_s25[_noanchor].csv (one row per setting and k) and .txt (the table).
 
@@ -17,6 +17,7 @@ import pandas as pd
 
 from mrmodel import banks, drift_form
 from mrmodel.files import read_csv, read_csv_frozen, write_csv, write_text
+from mrmodel.model import DRIFT_EXPONENT
 from mrmodel.paths import RESULTS
 
 LEVEL = 25
@@ -38,26 +39,28 @@ def report(df, partition, d_ref, anchor):
             f"{d_ref:.2f}^(1-k))")
     L = [f"Drift form {form}; {n} partition settings, M = {m} per group, comparison stage, 100-150 deg.",
          "signs: aphantasia slower, more accurate, r < 0 in aphantasia, r > 0 in controls (Pearson).", "",
-         f"  {'k':>5} | {'all four signs':>22} | {'aph slower':>10} {'aph more acc':>12} {'aph r<0':>8} {'ctl r>0':>8} | "
-         "median RT gap, acc gap, r_aph, r_ctl"]
+         f"  {'k':>5} | {'all four signs':>22} | {'aph slower':>10} {'aph more acc':>12} {'aph r<0':>8} "
+         f"{'ctl r>0':>8} | median RT gap, acc gap, r_aph, r_ctl"]
     for k, g in df.groupby("k"):
         s = pd.DataFrame({"slow": g.rt_gap > 0, "acc": g.acc_gap > 0, "ra": g.r_aph < 0, "rc": g.r_ctl > 0})
         allf = s.all(axis=1).mean()
         lo, hi = _wilson_pct(allf, len(g))
         L.append(f"  {k:>5.1f} | {100 * allf:5.1f}% [{lo:4.1f}, {hi:5.1f}] | {100 * s.slow.mean():9.1f}% "
                  f"{100 * s.acc.mean():11.1f}% {100 * s.ra.mean():7.1f}% {100 * s.rc.mean():7.1f}% | "
-                 f"{g.rt_gap.median():+6.0f} ms  {g.acc_gap.median():+.3f}  {g.r_aph.median():+.2f}  {g.r_ctl.median():+.2f}")
+                 f"{g.rt_gap.median():+6.0f} ms  {g.acc_gap.median():+.3f}  {g.r_aph.median():+.2f}  "
+                 f"{g.r_ctl.median():+.2f}")
     if "rt_aph" in df:
         L += ["", "  group medians across settings (mean correct RT in ms, accuracy):",
               f"  {'k':>5} | {'RT aph':>7} {'RT ctl':>7} | {'acc aph':>7} {'acc ctl':>7}"]
         for k, g in df.groupby("k"):
             L.append(f"  {k:>5.1f} | {g.rt_aph.median():7.0f} {g.rt_ctl.median():7.0f} | "
                      f"{g.acc_aph.median():7.3f} {g.acc_ctl.median():7.3f}")
-    k1 = df[df.k == 1.0].merge(partition[["setting", "all_signs"]], on="setting")
-    s1 = (k1.rt_gap > 0) & (k1.acc_gap > 0) & (k1.r_aph < 0) & (k1.r_ctl > 0)
-    L.append(f"\ncheck, k = 1 against the partition run on the same settings: all four signs in {100 * s1.mean():.1f}% "
-             f"here, {100 * k1.all_signs.mean():.1f}% in the partition; same verdict in "
-             f"{100 * (s1 == k1.all_signs.astype(bool)).mean():.1f}% of settings")
+    if anchor:      # the model's own form is the anchored k = DRIFT_EXPONENT: a like-for-like check of the partition
+        km = df[df.k == DRIFT_EXPONENT].merge(partition[["setting", "all_signs"]], on="setting")
+        sm = (km.rt_gap > 0) & (km.acc_gap > 0) & (km.r_aph < 0) & (km.r_ctl > 0)
+        L.append(f"\ncheck, k = {DRIFT_EXPONENT:g} (the model) against the partition run on the same settings: "
+                 f"all four signs in {100 * sm.mean():.1f}% here, {100 * km.all_signs.mean():.1f}% in the partition; "
+                 f"same verdict in {100 * (sm == km.all_signs.astype(bool)).mean():.1f}% of settings")
     return "\n".join(L)
 
 

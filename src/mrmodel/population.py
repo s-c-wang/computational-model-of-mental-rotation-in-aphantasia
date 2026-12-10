@@ -22,7 +22,8 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
-from .model import diffuse, drift_spatial, drift_visual, read_visual
+from .kay_data import KAY_FIGURES
+from .model import DRIFT_EXPONENT, DRIFT_SCALE, diffuse, drift_spatial, drift_visual, read_visual
 from .stats import trunc_normal
 
 GROUPS = ("aphantasia", "control")
@@ -45,10 +46,10 @@ class Setting:
     t0: float = 0.52                     # non-decision time, mean
     t0_sd: float = 0.065                 # non-decision time, SD across participants
     ability_min: float = 0.05            # ability's truncation point
-    figures_per_participant: int = 12
+    figures_per_participant: int = KAY_FIGURES
     trials_per_figure: int = 2           # one 'same' and one 'mirror' per angle
-    drift_exponent: float = 1.0          # drift form (model.py); 1 in the model
-    drift_scale: float = 1.0
+    drift_exponent: float = DRIFT_EXPONENT   # the drift form (model.py): k = 0 in the model
+    drift_scale: float = DRIFT_SCALE         # 1 / D_REF
 
     @classmethod
     def from_params(cls, params, **fixed):

@@ -1,1 +1,1 @@
-[vertical s_jit 25] Against random s_jit 19: all four signs 96.9% vs 97.0%; sensitivity matrices (6 parameters x 8 signatures) correlate r = 0.998
+[vertical s_jit 25] Against random s_jit 19: all four signs 94.0% vs 94.1%; sensitivity matrices (6 parameters x 8 signatures) correlate r = 0.998

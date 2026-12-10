@@ -1,6 +1,9 @@
 """
 15_paper_numbers.py -- every number the preprint states about the model and the data, checked against the results.
 
+The printed values are the revised preprint's (version 2, December 2026). The first version's check, against the
+November 2026 preprint, is in git tag v1-nov2026.
+
 Each claim names where it appears, what it is, and the value as printed; the script recomputes the value from results/
 (and Kay et al.'s data, for a few) and passes the claim if the printed value is a correct rounding of it (within half a
 unit of its last printed digit), or, for a claim printed as a bound ("< 1%", "> 99%"), if the bound holds. Claims whose
@@ -106,6 +109,18 @@ def drift_ci(k, bound):
     return 100 * (mid - half if bound == 0 else mid + half)
 
 
+def box_range(name):
+    """A parameter's range over the whole box: the original box, extended by the added range."""
+    lo, hi = search.BOUNDS[name]
+    return lo, max(hi, search.ADDED.get(name, (lo, hi))[1])
+
+
+def share_ci(key, bound):
+    """The 95% Wilson interval of the partition's share with all four signs (percent)."""
+    d = R.part[key]
+    return 100 * partition.wilson(int(d.all_signs.sum()), len(d))[bound]
+
+
 def sensitivity_r(a, b):
     sa, sb = partition.sensitivity(R.part[a]), partition.sensitivity(R.part[b])
     cols = list(partition.SENSITIVITY)
@@ -163,90 +178,92 @@ CLAIMS = [
     ("Stimuli", "visual d', median over figures, s_jit 25", "1.06", lambda: float(d_prime(25, "visual").median())),
     ("Stimuli", "spatial d' above visual d' for all figures at s_jit 25 (count)", "42",
      lambda: int((ratio(25) > 1).sum())),
-    ("Method", "aphantasic participants per experiment", "91", lambda: experiments.KAY_N["aphantasia"]),
-    ("Method", "control participants per experiment", "107", lambda: experiments.KAY_N["control"]),
+    ("Method", "aphantasic participants per experiment", "91", lambda: kay_data.KAY_N["aphantasia"]),
+    ("Method", "control participants per experiment", "107", lambda: kay_data.KAY_N["control"]),
     ("Method", "figures per participant", "12", lambda: Setting.figures_per_participant),
     ("Method", "trials per participant", "96", lambda: 4 * Setting.figures_per_participant * Setting.trials_per_figure),
     ("Method", "simulated experiments", "1000", lambda: len(ks())),
-    ("Method / Results", "share of the parameter space with all four signs, s_jit 25", "96.9",
+    ("Method / Results", "share of the parameter space with all four signs, s_jit 25", "94.0",
      lambda: pct(R.part[("vertical", 25)].all_signs)),
     # ---- Results: Table 4 and the text around it ----------------------------------------------------------------------
     *[(f"Table 4 / Results", f"{name}: {label}", printed, (lambda n=name, c=col: size(n, c)))
       for name, rows in (
-          ("RT difference, all angles", (("Kay", "kay", "351"), ("model median", "model_median", "549"),
-                                         ("model 2.5%", "model_lo95", "374"), ("model 97.5%", "model_hi95", "711"),
-                                         ("p", "p", ".018"))),
-          ("RT difference, 100-150", (("Kay", "kay", "513"), ("model median", "model_median", "549"),
-                                      ("model 2.5%", "model_lo95", "327"), ("model 97.5%", "model_hi95", "771"),
-                                      ("p", "p", ".75"))),
-          ("accuracy difference, all angles", (("Kay", "kay", ".087"), ("model median", "model_median", ".109"),
-                                               ("model 2.5%", "model_lo95", ".088"),
-                                               ("model 97.5%", "model_hi95", ".129"), ("p", "p", ".036"))),
-          ("accuracy difference, 100-150", (("Kay", "kay", ".107"), ("model median", "model_median", ".145"),
-                                            ("model 2.5%", "model_lo95", ".117"), ("model 97.5%", "model_hi95", ".172"),
-                                            ("p", "p", ".010"))),
-          ("aphantasia r, Spearman", (("Kay", "kay", "-.33"), ("model median", "model_median", "-.25"),
-                                      ("model 2.5%", "model_lo95", "-.43"), ("model 97.5%", "model_hi95", "-.06"),
-                                      ("p", "p", ".45"))),
-          ("controls r, Pearson", (("Kay", "kay", "+.36"), ("model median", "model_median", "+.20"),
-                                   ("model 2.5%", "model_lo95", ".00"), ("model 97.5%", "model_hi95", "+.38"),
-                                   ("p", "p", ".078"))),
-          ("aphantasia b", (("Kay", "kay", "-198"), ("model median", "model_median", "-201"),
-                            ("model 2.5%", "model_lo95", "-369"), ("model 97.5%", "model_hi95", "-50"),
-                            ("p", "p", ".95"))),
-          ("controls b", (("Kay", "kay", "+307"), ("model median", "model_median", "+163"),
-                          ("model 2.5%", "model_lo95", "+2"), ("model 97.5%", "model_hi95", "+309"),
-                          ("p", "p", ".054"))))
+          ("RT difference, all angles", (("Kay", "kay", "351"), ("model median", "model_median", "551"),
+                                         ("model 2.5%", "model_lo95", "389"), ("model 97.5%", "model_hi95", "721"),
+                                         ("p", "p", ".016"))),
+          ("RT difference, 100-150", (("Kay", "kay", "513"), ("model median", "model_median", "554"),
+                                      ("model 2.5%", "model_lo95", "338"), ("model 97.5%", "model_hi95", "774"),
+                                      ("p", "p", ".74"))),
+          ("accuracy difference, all angles", (("Kay", "kay", ".087"), ("model median", "model_median", ".102"),
+                                               ("model 2.5%", "model_lo95", ".081"),
+                                               ("model 97.5%", "model_hi95", ".121"), ("p", "p", ".15"))),
+          ("accuracy difference, 100-150", (("Kay", "kay", ".107"), ("model median", "model_median", ".135"),
+                                            ("model 2.5%", "model_lo95", ".106"), ("model 97.5%", "model_hi95", ".163"),
+                                            ("p", "p", ".056"))),
+          ("aphantasia r, Spearman", (("Kay", "kay", "-.33"), ("model median", "model_median", "-.23"),
+                                      ("model 2.5%", "model_lo95", "-.41"), ("model 97.5%", "model_hi95", "-.03"),
+                                      ("p", "p", ".27"))),
+          ("controls r, Pearson", (("Kay", "kay", "+.36"), ("model median", "model_median", "+.19"),
+                                   ("model 2.5%", "model_lo95", ".01"), ("model 97.5%", "model_hi95", "+.37"),
+                                   ("p", "p", ".058"))),
+          ("aphantasia b", (("Kay", "kay", "-198"), ("model median", "model_median", "-177"),
+                            ("model 2.5%", "model_lo95", "-337"), ("model 97.5%", "model_hi95", "-28"),
+                            ("p", "p", ".79"))),
+          ("controls b", (("Kay", "kay", "+307"), ("model median", "model_median", "+157"),
+                          ("model 2.5%", "model_lo95", "+9"), ("model 97.5%", "model_hi95", "+307"),
+                          ("p", "p", ".052"))))
       for label, col, printed in rows],
-    ("Table 4", "aphantasia Spearman r, comparison stage alone", "-.72", lambda: stat("no_speed_spread", "spearman_aph")),
-    ("Table 4", "controls Pearson r, comparison stage alone", "+.53", lambda: stat("no_speed_spread", "pearson_ctl")),
+    ("Table 4", "aphantasia Spearman r, comparison stage alone", "-.67", lambda: stat("no_speed_spread", "spearman_aph")),
+    ("Table 4", "controls Pearson r, comparison stage alone", "+.49", lambda: stat("no_speed_spread", "pearson_ctl")),
     ("Results", "accuracy difference, all angles, Kay (percent)", "8.7", lambda: 100 * size("accuracy difference, all angles", "kay")),
-    ("Results", "accuracy difference, all angles, model (percent)", "10.9",
+    ("Results", "accuracy difference, all angles, model (percent)", "10.2",
      lambda: 100 * size("accuracy difference, all angles", "model_median")),
-    ("Results", "the same, 2.5% (percent)", "8.8", lambda: 100 * size("accuracy difference, all angles", "model_lo95")),
-    ("Results", "the same, 97.5% (percent)", "12.9", lambda: 100 * size("accuracy difference, all angles", "model_hi95")),
-    ("Results", "comparison stage alone, aphantasia Spearman 2.5%", "-0.80",
+    ("Results", "the same, 2.5% (percent)", "8.1", lambda: 100 * size("accuracy difference, all angles", "model_lo95")),
+    ("Results", "the same, 97.5% (percent)", "12.1", lambda: 100 * size("accuracy difference, all angles", "model_hi95")),
+    ("Results", "comparison stage alone, aphantasia Spearman 2.5%", "-0.78",
      lambda: stat("no_speed_spread", "spearman_aph", "model_lo95")),
-    ("Results", "comparison stage alone, aphantasia Spearman 97.5%", "-0.60",
+    ("Results", "comparison stage alone, aphantasia Spearman 97.5%", "-0.54",
      lambda: stat("no_speed_spread", "spearman_aph", "model_hi95")),
-    ("Results", "comparison stage alone, controls Pearson 2.5%", "0.37",
+    ("Results", "comparison stage alone, controls Pearson 2.5%", "0.35",
      lambda: stat("no_speed_spread", "pearson_ctl", "model_lo95")),
-    ("Results", "comparison stage alone, controls Pearson 97.5%", "0.65",
+    ("Results", "comparison stage alone, controls Pearson 97.5%", "0.62",
      lambda: stat("no_speed_spread", "pearson_ctl", "model_hi95")),
     # ---- Results: Table 5 and the text around it ----------------------------------------------------------------------
     *[("Table 5", f"Kay et al.'s {dv} {eff} F (as they report it)", printed,
-       (lambda dv=dv, eff=eff: kay_tests.KAY_REPORTED[dv][eff][0]))
+       (lambda dv=dv, eff=eff: kay_data.KAY_REPORTED[dv][eff][0]))
       for dv, eff, printed in (("rt", "group", "13.5"), ("rt", "angle", "506.7"), ("rt", "interaction", "14.6"),
                                ("acc", "group", "22.8"), ("acc", "angle", "144.9"), ("acc", "interaction", "4.9"))],
     *[("Table 5", f"model {dv} {eff} F, {label}", printed, (lambda dv=dv, eff=eff, p=p: q(R.tests[f"{dv}_{eff}_F"], p)))
-      for dv, eff, vals in (("rt", "group", ("39.9", "19.0", "70.7")), ("rt", "angle", ("415", "336", "502")),
-                            ("rt", "interaction", ("0.5", "0.0", "4.6")), ("acc", "group", ("111", "66", "178")),
-                            ("acc", "angle", ("242", "201", "291")), ("acc", "interaction", ("24.9", "13.6", "40.5")))
+      for dv, eff, vals in (("rt", "group", ("40.6", "19.5", "70.5")), ("rt", "angle", ("392", "319", "475")),
+                            ("rt", "interaction", ("0.6", "0.0", "4.3")), ("acc", "group", ("104", "59", "170")),
+                            ("acc", "angle", ("259", "216", "311")), ("acc", "interaction", ("22.6", "11.4", "39.2")))
       for (label, p), printed in zip((("median", 0.5), ("2.5%", 0.025), ("97.5%", 0.975)), vals)],
     *[("Table 5", f"model {dv} d at {a} deg, {label}", printed, (lambda dv=dv, a=a, p=p: q(R.tests[f"{dv}_d_{a}"], p)))
-      for dv, a, vals in (("rt", 0, (".79", ".59", "1.01")), ("rt", 50, (".80", ".56", "1.03")),
-                          ("rt", 100, (".80", ".51", "1.10")), ("rt", 150, (".80", ".42", "1.17")),
-                          ("acc", 0, (".62", ".46", ".77")), ("acc", 50, ("1.00", ".75", "1.28")),
-                          ("acc", 100, ("1.39", "1.04", "1.75")), ("acc", 150, ("1.77", "1.34", "2.22")))
+      for dv, a, vals in (("rt", 0, (".80", ".60", "1.00")), ("rt", 50, (".80", ".57", "1.02")),
+                          ("rt", 100, (".80", ".52", "1.08")), ("rt", 150, (".79", ".44", "1.16")),
+                          ("acc", 0, (".59", ".44", ".75")), ("acc", 50, ("0.95", ".70", "1.23")),
+                          ("acc", 100, ("1.33", ".98", "1.69")), ("acc", 150, ("1.70", "1.26", "2.18")))
       for (label, p), printed in zip((("median", 0.5), ("2.5%", 0.025), ("97.5%", 0.975)), vals)],
-    *[("Table 5", f"Kay et al.'s {dv} d at {a} deg", printed, (lambda dv=dv, j=j: kay_tests.KAY_REPORTED[dv]["by_angle_d"][j]))
+    *[("Table 5", f"Kay et al.'s {dv} d at {a} deg", printed, (lambda dv=dv, j=j: kay_data.KAY_REPORTED[dv]["by_angle_d"][j]))
       for dv, vals in (("rt", (".22", ".29", ".62", ".77")), ("acc", (".32", ".58", ".72", ".71")))
       for j, (a, printed) in enumerate(zip(kay_data.ANGLES, vals))],
     *[("Table 5", f"same conclusion: {test}", printed, (lambda t=test: repro(t)))
-      for test, printed in (("rt_group", "100"), ("rt_angle", "100"), ("rt_interaction", "5"), ("rt_at_0", "<1"),
-                            ("rt_at_50", "<1"), ("rt_at_100", "99"), ("rt_at_150", "96"), ("acc_group", "100"),
-                            ("acc_angle", "100"), ("acc_interaction", "100"), ("acc_at_0", "2"), ("acc_at_50", "100"),
+      for test, printed in (("rt_group", "100"), ("rt_angle", "100"), ("rt_interaction", "4"), ("rt_at_0", "<1"),
+                            ("rt_at_50", "<1"), ("rt_at_100", ">99"), ("rt_at_150", "97"), ("acc_group", "100"),
+                            ("acc_angle", "100"), ("acc_interaction", "100"), ("acc_at_0", "3"), ("acc_at_50", "100"),
                             ("acc_at_100", "100"), ("acc_at_150", "100"))],
     ("Results", "Kay et al.'s conclusions reproduced in at least 96% of the experiments (count)", "10",
      lambda: sum(repro(t) >= 95.5 for t, _ in kay_tests.outcomes(_kay_row()))),
-    ("Results", "RT interaction: share of experiments significant ('only 5% ... are significant')", "5",
+    ("Results", "RT interaction: share of experiments significant ('only 8%')", "8",
      lambda: pct(R.tests.rt_interaction_p < kay_tests.ALPHA)),
-    ("Table 5 / Results", "detected: aphantasia, alpha .0125", "47", lambda: 100 * detection.model_rates(ks(), kay_data.ALPHA_KAY)[0]),
-    ("Table 5 / Results", "detected: controls, alpha .0125", "34", lambda: 100 * detection.model_rates(ks(), kay_data.ALPHA_KAY)[1]),
-    ("Table 5 / Results", "detected: both, alpha .0125", "16", lambda: 100 * detection.model_rates(ks(), kay_data.ALPHA_KAY)[2]),
-    ("Results", "detected: aphantasia, alpha .05", "70", lambda: 100 * detection.model_rates(ks(), 0.05)[0]),
-    ("Results", "detected: controls, alpha .05", "55", lambda: 100 * detection.model_rates(ks(), 0.05)[1]),
-    ("Results", "detected: both, alpha .05", "39", lambda: 100 * detection.model_rates(ks(), 0.05)[2]),
+    ("Results", "accuracy at 0 deg: share of experiments non-significant, as Kay et al.'s ('only 3%')", "3",
+     lambda: repro("acc_at_0")),
+    ("Table 5 / Results", "detected: aphantasia, alpha .0125", "36", lambda: 100 * detection.model_rates(ks(), kay_data.ALPHA_KAY)[0]),
+    ("Table 5 / Results", "detected: controls, alpha .0125", "28", lambda: 100 * detection.model_rates(ks(), kay_data.ALPHA_KAY)[1]),
+    ("Table 5 / Results", "detected: both, alpha .0125", "11", lambda: 100 * detection.model_rates(ks(), kay_data.ALPHA_KAY)[2]),
+    ("Results", "detected: aphantasia, alpha .05", "59", lambda: 100 * detection.model_rates(ks(), 0.05)[0]),
+    ("Results", "detected: controls, alpha .05", "52", lambda: 100 * detection.model_rates(ks(), 0.05)[1]),
+    ("Results", "detected: both, alpha .05", "30", lambda: 100 * detection.model_rates(ks(), 0.05)[2]),
     ("Table 5 / Results", "replications from Kay et al.'s participants: aphantasia, alpha .0125", "74",
      lambda: 100 * kay(f"boot{kay_data.ALPHA_KAY}")[0]),
     ("Results", "the same: controls", "92", lambda: 100 * kay(f"boot{kay_data.ALPHA_KAY}")[1]),
@@ -256,24 +273,26 @@ CLAIMS = [
     ("Results", "the same at alpha .05: both", "84", lambda: 100 * kay("boot0.05")[2]),
     ("Table 5", "Kay et al.'s aphantasia Spearman p", ".001", lambda: kay("summary")["groups"]["aphantasia"]["spearman_p"]),
     ("Table 5", "Kay et al.'s controls Pearson p", "<.001", lambda: kay("summary")["groups"]["control"]["pearson_p"]),
-    ("Discussion", "share of the parameter space with all four signs", "97", lambda: pct(R.part[("vertical", 25)].all_signs)),
-    # ---- Model: the rotation stage, individual differences --------------------------------------------------------------
+    ("Discussion", "share of the parameter space with all four signs", "94", lambda: pct(R.part[("vertical", 25)].all_signs)),
+    # ---- Model: the drift, the rotation stage, individual differences ---------------------------------------------------
     ("Model", "visual route's image size (px)", "160", lambda: R.bank["meta"]["image_size"]),
+    ("Model", "d_ref", "2.90", lambda: drift_form.d_ref(R.bank, 25)),
     ("Model", "non-decision time, mean (ms)", "520", lambda: 1000 * Setting.t0),
     ("Model", "non-decision time, SD (ms)", "65", lambda: 1000 * Setting.t0_sd),
     ("Model", "bound separation a", "2.4", lambda: Setting.a),
     ("Model", "diffusion noise s", "1", lambda: Setting.s),
     ("Model", "time step (ms)", "3", lambda: 1000 * Setting.dt),
     ("Model", "rho (ms/deg)", "8.5", lambda: DT["rho"]),
-    ("Model", "rho0 (ms)", "815", lambda: DT["rho0"]),
-    ("Model", "k0", "0.33", lambda: DT["k0"]),
-    ("Model", "k1 (/deg)", "0.0042", lambda: DT["k1"]),
+    ("Model", "rho0 (ms)", "693", lambda: DT["rho0"]),
+    ("Model", "k0", "0.32", lambda: DT["k0"]),
+    ("Model", "k1 (/deg)", "0.0040", lambda: DT["k1"]),
     ("Model", "sigma_phi", "0.61", lambda: DT["sigma_phi"]),
-    ("Model", "sigma_psi", "0.46", lambda: DT["sigma_psi"]),
-    ("Model", "error factor at 150 deg", "0.96", lambda: DT["k0"] + DT["k1"] * 150),
+    ("Model", "sigma_psi", "0.53", lambda: DT["sigma_psi"]),
+    ("Model", "error factor at 0 deg", "0.32", lambda: DT["k0"]),
+    ("Model", "error factor at 150 deg", "0.92", lambda: DT["k0"] + DT["k1"] * 150),
     ("Model", "r(RT at 0 deg, slope) in Kay et al.'s aphantasia group", "0.03", lambda: kay("rt0")["aphantasia"]),
     ("Model", "the same in controls", "<0.01", lambda: kay("rt0")["control"]),
-    ("Model", "the error factor's change of r: on average", "0.004", lambda: error_factor_change("mean")),
+    ("Model", "the error factor's change of r: on average", "0.005", lambda: error_factor_change("mean")),
     ("Model", "the error factor's change of r: largest", "0.02", lambda: error_factor_change("max")),
     ("Model", "the error factor's sign changes (count)", "0", lambda: error_factor_change("flips")),
     ("Model", "trial-to-trial variability: increase of the RT SD (%, largest)", "<2",
@@ -286,8 +305,8 @@ CLAIMS = [
      lambda: min(float(ratio(s).median()) for s in (20, 25, 30, 35))),
     ("Appendix B", "median d' ratio across s_jit 20-35: largest", "2.9",
      lambda: max(float(ratio(s).median()) for s in (20, 25, 30, 35))),
-    ("Appendix B", "representative setting's mean visual unreliability", "1.29", lambda: P["unreliability_mean"]),
-    ("Appendix B", "the same, SD", "3.47", lambda: P["unreliability_sd"]),
+    ("Appendix B", "representative setting's mean visual unreliability", "3.39", lambda: P["unreliability_mean"]),
+    ("Appendix B", "the same, SD", "8.71", lambda: P["unreliability_sd"]),
     *[("Appendix B, misalignment table", f"rotation error N(0, {s}^2): {label}", printed,
        (lambda s=s, w=w: misalignment(s, w)))
       for s, vals in ((25, ("93", "20", "17", "41")), (30, ("87", "24", "20", "49")))
@@ -297,13 +316,22 @@ CLAIMS = [
      lambda: min(pct(np.sign(ks()[f"pearson_{s}"]) == np.sign(ks()[f"spearman_{s}"])) for s in ("aph", "ctl"))),
     # ---- Appendix: the parameter table, the search, the selection ------------------------------------------------------
     *[("Parameter table", f"representative {name}", printed, (lambda n=name: P[n]))
-      for name, printed in (("ability_mean", "4.63"), ("ability_sd", "3.51"), ("reliance_mean", "0.30"),
-                            ("reliance_sd", "0.74"), ("unreliability_mean", "1.29"), ("unreliability_sd", "3.47"))],
-    *[("Parameter table", f"range of {name}, {end}", printed, (lambda n=name, i=i: search.BOUNDS[n][i]))
+      for name, printed in (("ability_mean", "4.11"), ("ability_sd", "2.68"), ("reliance_mean", "0.06"),
+                            ("reliance_sd", "2.39"), ("unreliability_mean", "3.39"), ("unreliability_sd", "8.71"))],
+    *[("Parameter table", f"range of {name}, {end}", printed, (lambda n=name, i=i: box_range(n)[i]))
       for name, lo, hi in (("ability_mean", "0.5", "6"), ("ability_sd", "0", "5"), ("reliance_mean", "0", "3"),
-                           ("reliance_sd", "0", "5"), ("unreliability_mean", "1", "10"), ("unreliability_sd", "0", "5"))
+                           ("reliance_sd", "0", "5"), ("unreliability_mean", "1", "10"), ("unreliability_sd", "0", "10"))
       for i, (end, printed) in enumerate((("lower", lo), ("upper", hi)))],
-    ("Appendix", "partition: settings", "1024", lambda: len(R.part[("vertical", 25)])),
+    ("Parameter table", "d_ref", "2.90", lambda: drift_form.d_ref(R.bank, 25)),
+    ("Parameter table", "rho (ms/deg)", "8.5", lambda: DT["rho"]),
+    ("Parameter table", "rho0 (ms)", "693", lambda: DT["rho0"]),
+    ("Parameter table", "k0", "0.32", lambda: DT["k0"]),
+    ("Parameter table", "k1 (/deg)", "0.0040", lambda: DT["k1"]),
+    ("Parameter table", "sigma_phi", "0.61", lambda: DT["sigma_phi"]),
+    ("Parameter table", "sigma_psi", "0.53", lambda: DT["sigma_psi"]),
+    ("Appendix", "the spread of visual unreliability: upper end of the box", "10", lambda: box_range("unreliability_sd")[1]),
+    ("Appendix", "partition: settings in each part of the box", "1024", lambda: partition.N_SETTINGS),
+    ("Appendix", "partition: settings", "2048", lambda: len(R.part[("vertical", 25)])),
     ("Appendix", "partition: participants per group", "500", lambda: partition.M),
     ("Appendix", "magnitude target: RT difference (ms)", "513", lambda: kay("summary")["rt_gap"]),
     ("Appendix", "magnitude target: accuracy difference", "0.107", lambda: kay("summary")["acc_gap"]),
@@ -311,7 +339,8 @@ CLAIMS = [
     ("Appendix", "magnitude target: controls b (ms)", "307", lambda: kay("summary")["groups"]["control"]["b"]),
     ("Appendix", "accuracy band half-width", "0.05", lambda: criteria.ACC_GAP_TOL),
     ("Appendix", "accuracy band in standard errors (about)", "~2.5", lambda: criteria.ACC_GAP_TOL / kay("summary")["acc_gap_se"]),
-    ("Appendix", "search: settings screened", "8192", lambda: search.N_SCREEN),
+    ("Appendix", "search: settings screened in each part of the box", "8192", lambda: search.N_SCREEN),
+    ("Appendix", "search: settings screened in total", "16384", lambda: 2 * search.N_SCREEN),
     ("Appendix", "search: participants per group in the screen", "30", lambda: search.M_SCREEN),
     ("Appendix", "search: settings kept", "50", lambda: search.SHORTLIST),
     ("Appendix", "search: experiments per kept setting", "100", lambda: search.REPS),
@@ -323,47 +352,57 @@ CLAIMS = [
     ("Appendix", "the figure's experiment: central band of the window differences (%)", "50",
      lambda: 100 * (experiments.TYPICAL_WINDOW_BAND[1] - experiments.TYPICAL_WINDOW_BAND[0])),
     # ---- Appendix: the partition, its table, the ablation, the random axis ----------------------------------------------
-    ("Appendix", "all four signs, s_jit 25 (%)", "96.9", lambda: pct(R.part[("vertical", 25)].all_signs)),
-    ("Appendix", "the same, count", "992", lambda: int(R.part[("vertical", 25)].all_signs.sum())),
-    ("Appendix", "95% interval, lower, s_jit 25", "95.6", lambda: 100 * partition.wilson(992, 1024)[0]),
-    ("Appendix", "95% interval, upper, s_jit 25", "97.8", lambda: 100 * partition.wilson(992, 1024)[1]),
-    ("Appendix", "all four signs, s_jit 30 (%)", "96.3", lambda: pct(R.part[("vertical", 30)].all_signs)),
-    ("Appendix", "95% interval, lower, s_jit 30", "94.9",
-     lambda: 100 * partition.wilson(int(R.part[("vertical", 30)].all_signs.sum()), 1024)[0]),
-    ("Appendix", "95% interval, upper, s_jit 30", "97.3",
-     lambda: 100 * partition.wilson(int(R.part[("vertical", 30)].all_signs.sum()), 1024)[1]),
+    ("Appendix", "all four signs, s_jit 25 (%)", "94.0", lambda: pct(R.part[("vertical", 25)].all_signs)),
+    ("Appendix", "the same, count", "1926", lambda: int(R.part[("vertical", 25)].all_signs.sum())),
+    ("Appendix", "95% interval, lower, s_jit 25", "92.9", lambda: share_ci(("vertical", 25), 0)),
+    ("Appendix", "95% interval, upper, s_jit 25", "95.0", lambda: share_ci(("vertical", 25), 1)),
+    ("Appendix", "all four signs, s_jit 30 (%)", "95.2", lambda: pct(R.part[("vertical", 30)].all_signs)),
+    ("Appendix", "95% interval, lower, s_jit 30", "94.2", lambda: share_ci(("vertical", 30), 0)),
+    ("Appendix", "95% interval, upper, s_jit 30", "96.1", lambda: share_ci(("vertical", 30), 1)),
     ("Appendix", "aphantasia slower in every setting (%)", "100", lambda: pct(R.part[("vertical", 25)].rt_gap > 0)),
-    ("Appendix", "settings without higher accuracy in aphantasia (%)", "0.2", lambda: pct(R.part[("vertical", 25)].acc_gap <= 0)),
-    ("Appendix", "their mean ability ('~0.5', the bottom 2% of the range 0.5-6: largest)", "<0.6",
-     lambda: float(R.part[("vertical", 25)].query("acc_gap <= 0").ability_mean.max())),
-    ("Appendix", "their reversed accuracy difference, larger", "0.014",
+    ("Appendix", "settings without higher accuracy in aphantasia (%)", "0.4", lambda: pct(R.part[("vertical", 25)].acc_gap <= 0)),
+    ("Appendix", "the same, count ('the nine exceptions')", "9", lambda: int((R.part[("vertical", 25)].acc_gap <= 0).sum())),
+    ("Appendix", "of them, mean visual unreliability below 2.3 (count, 'eight')", "8",
+     lambda: int((R.part[("vertical", 25)].query("acc_gap <= 0").unreliability_mean < 2.3).sum())),
+    ("Appendix", "of them, mean ability below 1 (count)", "5",
+     lambda: int((R.part[("vertical", 25)].query("acc_gap <= 0").ability_mean < 1).sum())),
+    ("Appendix", "their reversed accuracy differences, at most", "0.021",
      lambda: float(-R.part[("vertical", 25)].query("acc_gap <= 0").acc_gap.min())),
-    ("Appendix", "their reversed accuracy difference, smaller", "0.002",
-     lambda: float(-R.part[("vertical", 25)].query("acc_gap <= 0").acc_gap.max())),
-    ("Appendix", "settings without the aphantasia correlation", "20", lambda: int((R.part[("vertical", 25)].minus_r_aph <= 0).sum())),
-    ("Appendix", "settings without the controls' correlation", "10", lambda: int((R.part[("vertical", 25)].r_ctl <= 0).sum())),
-    ("Appendix", "their mean visual unreliability (smallest, above 6)", ">6",
-     lambda: float(R.part[("vertical", 25)].query("r_ctl <= 0").unreliability_mean.min())),
+    ("Appendix", "settings without the aphantasia correlation", "59", lambda: int((R.part[("vertical", 25)].minus_r_aph <= 0).sum())),
+    ("Appendix", "of them, ability SD below 1 (count)", "58",
+     lambda: int((R.part[("vertical", 25)].query("minus_r_aph <= 0").ability_sd < 1).sum())),
+    ("Appendix", "settings without the controls' correlation", "59", lambda: int((R.part[("vertical", 25)].r_ctl <= 0).sum())),
+    ("Appendix", "of them, reliance SD below 1 (count)", "47",
+     lambda: int((R.part[("vertical", 25)].query("r_ctl <= 0").reliance_sd < 1).sum())),
+    ("Appendix", "of them, ability SD above 3 (count)", "41",
+     lambda: int((R.part[("vertical", 25)].query("r_ctl <= 0").ability_sd > 3).sum())),
     *[("Partition table", f"pattern {pat}, s_jit {s} (%)", printed, (lambda pat=pat, s=s: pattern_share("vertical", s, pat)))
-      for pat, v25, v30 in (("++++", "96.9", "96.3"), ("++-+", "2.0", "2.4"), ("+++-", "1.0", "1.2"),
-                            ("+-++", "0.2", "0"), ("++--", "0", "0.1"))
+      for pat, v25, v30 in (("++++", "94.0", "95.2"), ("++-+", "2.8", "2.8"), ("+++-", "2.7", "1.9"),
+                            ("+-++", "0.2", "0"), ("+-+-", "0.2", "<0.1"), ("+--+", "<0.1", "<0.1"))
       for s, printed in ((25, v25), (30, v30))],
-    *[("Partition table", f"the other 11 patterns, s_jit {s} (%)", "0",
-       (lambda s=s: 100 - sum(pattern_share("vertical", s, p) for p in ("++++", "++-+", "+++-", "+-++", "++--"))))
+    *[("Partition table", f"the other 10 patterns, s_jit {s} (%)", "0",
+       (lambda s=s: 100 - sum(pattern_share("vertical", s, p) for p in ("++++", "++-+", "+++-", "+-++", "+-+-", "+--+"))))
       for s in (25, 30)],
-    ("Appendix", "random axis: all four signs, s_jit 19 (%)", "97.0", lambda: pct(R.part[("random", 19)].all_signs)),
-    ("Appendix", "random axis: all four signs, s_jit 24 (%)", "96.1", lambda: pct(R.part[("random", 24)].all_signs)),
+    ("Appendix", "random axis: all four signs, s_jit 19 (%)", "94.1", lambda: pct(R.part[("random", 19)].all_signs)),
+    ("Appendix", "random axis: all four signs, s_jit 24 (%)", "94.6", lambda: pct(R.part[("random", 24)].all_signs)),
     ("Appendix", "sensitivity matrices, vertical 25 against random 19", "0.998",
      lambda: sensitivity_r(("vertical", 25), ("random", 19))),
     *[("Ablation table", f"{variant}: {group} r, {label}", printed, (lambda v=variant, c=col, p=p: ablation_r(v, c, p)))
-      for variant, col, vals in (("all", "r_aph", ("-.58", "-.72", "-.11")), ("all", "r_ctl", ("+.36", "+.13", "+.53")),
-                                 ("without reliance variation", "r_ctl", ("+.31", "+.01", "+.51")),
-                                 ("without unreliability variation", "r_ctl", ("+.18", "+.04", "+.33")),
-                                 ("without either visual-route variation", "r_ctl", ("+.01", "-.05", "+.07")),
-                                 ("without ability variation", "r_aph", ("-.02", "-.08", "+.04")),
-                                 ("without ability variation", "r_ctl", ("+.39", "+.14", "+.59")))
+      for variant, col, vals in (("all", "r_aph", ("-.58", "-.72", "-.09")), ("all", "r_ctl", ("+.42", "+.20", "+.58")),
+                                 ("without reliance variation", "r_ctl", ("+.36", "+.02", "+.48")),
+                                 ("without unreliability variation", "r_ctl", ("+.34", "+.04", "+.51")),
+                                 ("without either visual-route variation", "r_ctl", ("-.01", "-.13", "+.06")),
+                                 ("without ability variation", "r_aph", ("+.01", "-.05", "+.06")),
+                                 ("without ability variation", "r_ctl", ("+.59", "+.37", "+.68")))
       for group in [{"r_aph": "aphantasia", "r_ctl": "controls"}[col]]
       for (label, p), printed in zip((("median", None), ("10th percentile", 0.1), ("90th percentile", 0.9)), vals)],
+    *[("Ablation text", f"{variant}: {group} r, median", printed, (lambda v=variant, c=col: ablation_r(v, c)))
+      for variant, col, group, printed in (("all", "r_aph", "aphantasia", "-0.58"),
+                                           ("without ability variation", "r_aph", "aphantasia", "+0.01"),
+                                           ("all", "r_ctl", "controls", "0.42"),
+                                           ("without either visual-route variation", "r_ctl", "controls", "-0.01"),
+                                           ("without reliance variation", "r_ctl", "controls", "0.36"),
+                                           ("without unreliability variation", "r_ctl", "controls", "0.34"))],
     # ---- Appendix C: the drift form ------------------------------------------------------------------------------------
     ("Appendix C", "d_ref", "2.90", lambda: drift_form.d_ref(R.bank, 25)),
     ("Appendix C", "drift form: settings", "256", lambda: R.drift.setting.nunique()),
@@ -396,16 +435,7 @@ NEEDS_KAY_WORDS = ("Kay et al.'s aphantasia Spearman p", "Kay et al.'s controls 
                    "the same: controls", "the same: both", "the same at alpha", "r(RT at 0 deg", "the same in controls",
                    "trial-to-trial", "magnitude target", "band in standard errors", "conclusions reproduced")
 # claims the code shows to be worded inaccurately: what the preprint says against what the results give
-KNOWN = {
-    "the error factor's change of r: on average": "0.004 is the median change; the mean is about 0.005 (0.0049 for "
-                                                  "aphantasia, 0.0046 for controls)",
-    "model rt d at 100 deg, 97.5%": "rounded twice: the report gives 1.095 (from 1.0948), printed as 1.10; once, "
-                                    "1.09",
-    "model acc d at 50 deg, 2.5%": "rounded twice: the report gives 0.745 (from 0.7447), printed as .75; once, .74",
-    "RT interaction: share of experiments significant ('only 5% ... are significant')":
-        "10% of the experiments show a significant interaction; 5% show it in Kay et al.'s direction (Table 5's 'same "
-        "conclusion' column, which is right)",
-}
+KNOWN = {}
 
 
 _KAY_ROW = {}

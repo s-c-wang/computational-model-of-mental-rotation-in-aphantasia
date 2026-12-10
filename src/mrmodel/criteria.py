@@ -1,37 +1,22 @@
 """
-criteria.py -- how a simulated pair of groups (population.simulate_group output) compares with Kay et al.'s pattern.
+criteria.py -- how a simulated pair of groups compares with Kay et al.'s pattern. Every criterion is a signed margin,
+positive when it holds; each uses the participants' means over Kay's window (100 and 150 deg) unless named otherwise.
 
-Every criterion is a signed margin: positive when it holds, by how much. All use each participant's mean over Kay's
-window (100 and 150 deg) unless named otherwise.
-
-The four signs (the qualitative pattern):
-    rt_gap        aphantasia's mean RT minus the controls', ms                       > 0: aphantasia slower
-    acc_gap       aphantasia's mean accuracy minus the controls'                     > 0: aphantasia more accurate
-    minus_r_aph   minus Pearson's r(RT, accuracy) across aphantasic participants     > 0: r < 0
-    r_ctl         Pearson's r(RT, accuracy) across controls                          > 0
-
-Kay et al.'s magnitudes that the rotation stage cannot change (rotation_stage.py), each a band of +/- 2 standard
-errors around Kay's estimate (the accuracy gap: +/- 0.05):
-    band_rt_gap, band_b_aph, band_b_ctl, band_acc_gap    signed distance inside the band
-where b = r(RT, accuracy) * SD(RT) is the part of the between-participant RT spread that tracks accuracy, in ms. The
-targets are Kay et al.'s values as used by the paper's search; tests/test_kay.py checks them against the data.
-
-Also recorded: b and SD(RT) per group, and the difference between the groups' slopes of group-mean RT and accuracy
-over all four angles (rt_slope_gap, acc_slope_gap: aphantasia's slope minus the controls'), which enter the
-partition's sensitivity matrix (partition.py).
+The four signs: rt_gap (aphantasia slower), acc_gap (aphantasia more accurate), minus_r_aph (r(RT, accuracy) < 0 in
+aphantasia) and r_ctl (r > 0 in controls). The four bands: the RT gap, b in each group and the accuracy gap, each
+within 2 standard errors of Kay's value (the accuracy gap within 0.05), where b = r(RT, accuracy) * SD(RT), in ms.
+tests/test_kay.py checks the targets against Kay's data. All criteria apply to the comparison stage. The rotation stage
+leaves the RT gap and b as they are, but multiplies the accuracy gap by its error factor k(theta) < 1 (the sign stays):
+the accuracy band compares Kay's observed gap with the comparison stage's, before that factor.
 """
 import numpy as np
 
+from .kay_data import (ANGLES, KAY_ACC_GAP, KAY_B_APH, KAY_B_APH_SE, KAY_B_CTL, KAY_B_CTL_SE, KAY_RT_GAP,
+                       KAY_RT_GAP_SE, WINDOW)
 from .stats import pearson, regline
 
-WINDOW = (100, 150)               # Kay et al.'s correlation window
-ANGLES = (0, 50, 100, 150)        # Kay et al.'s angles
-
-KAY_RT_GAP, KAY_RT_GAP_SE = 513.0, 114.0         # ms, window RT gap (Welch SE)
-KAY_B_APH, KAY_B_APH_SE = -198.0, 77.0           # ms
-KAY_B_CTL, KAY_B_CTL_SE = +307.0, 74.0           # ms
-KAY_ACC_GAP, ACC_GAP_TOL = 0.107, 0.05
-BAND_SE = 2.0
+BAND_SE = 2.0                     # each band: Kay's value +/- 2 standard errors ...
+ACC_GAP_TOL = 0.05                # ... but the accuracy gap's: +/- 0.05
 
 SIGNS = ("rt_gap", "acc_gap", "minus_r_aph", "r_ctl")
 BANDS = ("band_rt_gap", "band_b_aph", "band_b_ctl", "band_acc_gap")
@@ -75,10 +60,12 @@ def b(participants, angles=WINDOW):
 
 
 def rt_gap(aph, ctl, angles=WINDOW):
+    """Aphantasia's mean RT minus the controls', ms (> 0: aphantasia slower)."""
     return float(window_means(aph, angles)[0].mean() - window_means(ctl, angles)[0].mean())
 
 
 def acc_gap(aph, ctl, angles=WINDOW):
+    """Aphantasia's mean accuracy minus the controls' (> 0: aphantasia more accurate)."""
     return float(window_means(aph, angles)[1].mean() - window_means(ctl, angles)[1].mean())
 
 
@@ -89,11 +76,13 @@ def r(participants, angles=WINDOW):
 
 
 def minus_r_aph(aph, angles=WINDOW):
+    """Minus Pearson's r(RT, accuracy) across aphantasic participants (> 0: r < 0)."""
     rt, acc = window_means(aph, angles)
     return float(-pearson(rt, acc))
 
 
 def r_ctl(ctl, angles=WINDOW):
+    """Pearson's r(RT, accuracy) across controls."""
     return r(ctl, angles)
 
 
@@ -103,10 +92,12 @@ def _slope_gap(aph, ctl, angles, j):
 
 
 def rt_slope_gap(aph, ctl, angles=ANGLES):
+    """Aphantasia's slope of group-mean RT over the angles minus the controls', ms per degree."""
     return _slope_gap(aph, ctl, angles, 0)
 
 
 def acc_slope_gap(aph, ctl, angles=ANGLES):
+    """Aphantasia's slope of group-mean accuracy over the angles minus the controls', per degree."""
     return _slope_gap(aph, ctl, angles, 1)
 
 

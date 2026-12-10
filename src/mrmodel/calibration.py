@@ -1,10 +1,10 @@
 """
-calibration.py -- a route's same/mirror readouts summarised as the four numbers its drift needs.
+calibration.py -- a route's same/mirror readouts summarized as the four numbers its drift needs.
 
     delta_mu  mean(mirror) - mean(same)                   the separation of the two kinds of trial
     sigma     sqrt((var(same) + var(mirror)) / 2)         the pooled within-kind SD
     d_prime   delta_mu / sigma
-    c         the criterion that maximises balanced accuracy, 0.5 (P(same < c) + P(mirror > c)), over a grid of 512
+    c         the criterion that maximizes balanced accuracy, 0.5 (P(same < c) + P(mirror > c)), over a grid of 512
               thresholds; the median of the thresholds within half a trial's worth of the maximum. The readouts are
               skewed and unequally variable, so the midpoint would not be optimal.
 
@@ -18,6 +18,7 @@ from scipy.stats import norm
 
 @dataclass
 class RouteCalibration:
+    """One route's calibration at one level (the module docstring defines each number)."""
     delta_mu: float
     sigma: float
     c: float
@@ -46,7 +47,7 @@ def _threshold_grid(d_same, d_mirror, n):
 
 
 def accuracy_max_criterion(d_same, d_mirror, n=512):
-    """The criterion c maximising balanced accuracy (see the module docstring)."""
+    """The criterion c maximizing balanced accuracy (see the module docstring)."""
     cs, fa, hit = _threshold_grid(d_same, d_mirror, n)
     acc = 0.5 * ((1.0 - fa) + hit)
     tol = 0.5 / min(len(d_same), len(d_mirror))

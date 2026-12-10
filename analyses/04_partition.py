@@ -1,6 +1,7 @@
 """
-04_partition.py -- the parameter space partition (Results: robustness; about 45 min per level on 8 cores) at the vertical
-axis, s_jit 25 (the 96.9%) and 30, and the random axis at the difficulty-matched 19 and 24.
+04_partition.py -- the parameter space partition (Results: robustness; about 2.5 h per level on 8 cores) at the vertical
+axis, s_jit 25 (the 94.0%) and 30, and the random axis at the difficulty-matched 19 and 24: 2048 settings per level,
+1024 over the original box and 1024 over the added range (partition.py).
 
 Writes, per level, results/partition/<model>_s<level>.csv (every setting: parameters, criteria, derived columns) with
 _report.txt, _sensitivity.csv and _checks.txt; and the comparisons vertical_s25_vs_random_s19.txt and
@@ -29,9 +30,11 @@ def main():
     for model, level in RUNS:
         base = OUT / f"{model}_s{level}"
         if not args.report_only:
-            print(f"[{model} s_jit {level}] {partition.N_SETTINGS} settings x {partition.M} per group ...", flush=True)
-            df = search.screen(banks.path_for(model), level, partition.N_SETTINGS, partition.M, seed=partition.SEED,
-                               workers=args.workers)
+            print(f"[{model} s_jit {level}] {2 * partition.N_SETTINGS} settings x {partition.M} per group ...",
+                  flush=True)
+            df = search.screen(banks.path_for(model), level,
+                               search.box(partition.N_SETTINGS, partition.SEED, partition.ADDED_SEED), partition.M,
+                               seed=partition.SEED, workers=args.workers)
             write_csv(partition.add_derived(df), f"{base}.csv")
         d = read_csv(f"{base}.csv")
         text, sens = partition.report(d, model, level, partition.M)

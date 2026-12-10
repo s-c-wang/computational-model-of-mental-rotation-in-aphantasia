@@ -1,6 +1,6 @@
 """
 07_detection.py -- how often an experiment of Kay et al.'s size detects each within-group correlation (Results;
-seconds, plus about a minute for the bootstrap): the share of the 1000 simulated experiments (kay_speed_spread), and,
+seconds): the share of the 1000 simulated experiments (kay_speed_spread), and,
 as the benchmark, of 5000 replications drawn from Kay et al.'s own participants; at their alpha (.0125) and at .05.
 Also how often the two correlation measures, Pearson's and Spearman's, agree in sign in the simulated experiments.
 

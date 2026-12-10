@@ -1,8 +1,8 @@
 """
-13_fig_ridgeline.py -- same against mirror readouts, figure by figure (Appendix A, Figure A1; a minute): one ridge per
-G&K figure with the density of a route's readout on same trials and on mirror trials -- the two distributions a
-signal-detection observer has to separate -- for the spatial route (left) and the visual route (right) on one shared
-x-axis, and the distribution pooled over all figures below. From the vertical-axis bank at s_jit 25.
+13_fig_ridgeline.py -- same against mirror readouts, figure by figure (Appendix A, Figure A1; under a minute): one
+ridge per G&K figure with the density of a route's readout on same trials and on mirror trials -- the two
+distributions a signal-detection observer has to separate -- for the spatial route (left) and the visual route (right)
+on one shared x-axis, and the distribution pooled over all figures below. From the vertical-axis bank at s_jit 25.
 
 Two plot-processing choices have switches below: the curve (DENSITY: a Gaussian KDE mirrored at 0, since a readout is
 never negative, or a histogram) and the ridges' heights (HEIGHT_SCALE: one density scale for every ridge, so heights
@@ -40,12 +40,12 @@ RIDGE_HEIGHT, POOLED_HEIGHT = 1.0, 5      # per_ridge: the tallest curve of a fi
 BIN_WIDTH = 0.01         # histogram
 N_GRID = 1200            # kde: points each curve is evaluated at
 MIN_REL = 0.005          # kde: a curve is drawn where it exceeds 0.5% of its own peak
-# ---- layout and colours -----------------------------------------------------------------------------------------
+# ---- layout and colors -----------------------------------------------------------------------------------------
 FIG_SIZE = (11.0, 6.6)
 SEPARATOR_Y, POOLED_LABEL_ROOM, TITLE_PAD = -0.5, 2.2, 28
 HEADER_IN, FOOTER_IN = 0.50, 0.2         # inches kept free at the top and bottom
-COLOR = {"same": "#0F23FF", "mirror": "#F7FF9E"}
-FILL_ALPHA, LINE_WIDTH, LINE_COLOR = 0.28, 0.2, "#303030"
+COLOR = {"same": "#3B3B3B", "mirror": "#D9A21B"}       # charcoal and mustard: no hue the other figures use
+FILL_ALPHA, LINE_WIDTH, LINE_COLOR = 0.40, 0.2, "#303030"
 SURFACE, INK, INK_2, MUTED, GRID, BASE = "#ffffff", "#0b0b0b", "#000000", "#53514E", "#e1e0d9", "#c3c2b7"
 ROUTES = ("spatial", "visual")
 CLASSES = ("same", "mirror")
@@ -130,9 +130,7 @@ def draw_panel(ax, route, ids, ridges, y_pool):
         else:
             lab.set_fontsize(FONT["pooled_row"]); lab.set_fontweight("bold"); lab.set_color(INK)
     ax.set_facecolor(SURFACE)
-    ax.tick_params(axis="x", colors=MUTED, labelsize=FONT["x_ticks"])
-    ax.grid(axis="x", color=GRID, lw=0.6)
-    ax.set_axisbelow(True)
+    ax.tick_params(axis="x", colors=INK_2, labelsize=FONT["x_ticks"])     # no grid lines, as in Figures 2 and B1
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(BASE)

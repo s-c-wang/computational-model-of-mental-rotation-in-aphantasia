@@ -1,14 +1,9 @@
 """
-stimuli.py -- the Ganis & Kievit (2015) cube figures: the library, which figures are used, and a posed figure.
+stimuli.py -- our rendition of Ganis & Kievit (2015) cube figures.
 
-The library (data/stimuli/gk_stimuli.json) is our reconstruction of G&K's figures. Each record gives the cubes per
-arm and each arm's heading (a signed axis); consecutive arms share their joint cube. The 'different' partner is the
-figure reflected across one axis (`mirror_axis`, x by default), or an explicitly listed figure (`reversed`).
-
-A figure is used only if its partner is G&K's own foil and meets Shepard & Metzler's (1971) criteria for mirror
-pairs: a true enantiomorph, and no figure congruent to its own mirror image. Six of the 48 fail (their `excluded`
-tags give the reason, the library's notes the evidence; tests/test_stimuli.py checks the achirality claims),
-leaving 42.
+Each figure in the library (data/stimuli/gk_stimuli.json) is a chain of straight arms of cubes; on 'different' trials
+it is paired with its mirror image. 42 of the 48 figures are used. The other six (gk_17, gk_19, gk_20, gk_25, gk_29,
+gk_47) do not make true mirror pairs as G&K show them; the library's notes give each reason.
 """
 import json
 from dataclasses import dataclass
@@ -22,6 +17,7 @@ from .render import render
 LIBRARY = DATA / "stimuli" / "gk_stimuli.json"
 
 # Presets the library names: camera (elevation, azimuth) in degrees, and lighting (render.render's arguments).
+# The view angle and lighting are hand-tuned to match G&K's figures' appearance
 VIEWS = {"gk1": (17, -107), "gk2": (20, -70), "gk3": (20, -120), "gk11": (17, -116)}
 LIGHTS = {
     "gk1": {"light": (-0.3, -0.6, 0.47), "ambient": 0.2, "diffuse": 1.0, "cast_shadow": True, "shadow_strength": 0.5},
@@ -34,7 +30,7 @@ _REFLECTIONS = {"x": [-1, 1, 1], "y": [1, -1, 1], "z": [1, 1, -1]}
 
 @dataclass
 class Figure:
-    """A cube figure: its cubes' centres in its own frame, an orientation, and how to render it."""
+    """A cube figure: its cubes' centers in its own frame, an orientation, and how to render it."""
     centers: np.ndarray
     pose: np.ndarray = None             # 3x3 rotation; None = the identity
     render_opts: dict = None            # camera, light and framing for render.render
@@ -46,7 +42,7 @@ class Figure:
 
     @property
     def points(self):
-        """The posed cube centres: what f_spatial compares."""
+        """The posed cube centers: what f_spatial compares."""
         return self.centers @ self.pose.T
 
     def posed(self, pose):
@@ -54,7 +50,7 @@ class Figure:
         return Figure(self.centers, pose, self.render_opts)
 
     def mirrored(self, axis):
-        """The figure reflected across `axis` (its enantiomorph); cube i stays cube i."""
+        """The figure reflected across `axis` (its mirror image); cube i stays cube i."""
         return Figure(self.centers * np.array(_REFLECTIONS[axis], float), self.pose, self.render_opts)
 
     def image(self, size):

@@ -43,6 +43,7 @@ BANK_DIR = RESULTS / "banks"
 
 
 def path_for(model):
+    """The shipped readout bank of an imprecision model ('vertical' or 'random')."""
     return BANK_DIR / f"{model}.json"
 
 

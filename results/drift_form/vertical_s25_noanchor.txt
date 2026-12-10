@@ -23,5 +23,3 @@ signs: aphantasia slower, more accurate, r < 0 in aphantasia, r > 0 in controls 
     1.0 |    1655     677 |   0.785   0.559
     1.5 |    1773     636 |   0.714   0.551
     2.0 |    1838     612 |   0.658   0.547
-
-check, k = 1 against the partition run on the same settings: all four signs in 98.8% here, 97.3% in the partition; same verdict in 97.7% of settings

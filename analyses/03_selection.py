@@ -8,6 +8,7 @@ the scored pool, best first, and the chosen setting with its check at Kay et al.
 import argparse
 
 from mrmodel import banks, kay_data, search, selection
+from mrmodel.model import DRIFT_RECORD
 from mrmodel.population import PARAMETERS
 from mrmodel.files import read_csv_frozen, write_csv, write_json
 from mrmodel.paths import RESULTS
@@ -20,7 +21,7 @@ COLUMNS = ["setting", "score", "s_detection", "s_magnitude", "p_aph", "p_ctl", "
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
-    ap.add_argument("--levels", type=int, nargs="+", default=list(search.LEVELS["vertical"]))
+    ap.add_argument("--levels", type=int, nargs="+", default=list(search.LEVELS))
     args = ap.parse_args()
     kay = kay_data.summary(kay_data.load())
     bank = banks.load("vertical")
@@ -29,6 +30,7 @@ def main():
         write_csv(scored[COLUMNS + list(PARAMETERS)], OUT / f"vertical_s{level}.csv")
         top = scored.iloc[0]
         rec = selection.record(scored, "vertical", level, selection.check(bank, level, top))
+        rec["drift"], rec["box"] = DRIFT_RECORD, search.BOX_RECORD        # what the setting was chosen under
         write_json(rec, OUT / f"vertical_s{level}.json")
         c = rec["check"]
         print(f"[vertical s_jit {level}] {len(scored)} certified settings; chosen: {rec['setting']} "

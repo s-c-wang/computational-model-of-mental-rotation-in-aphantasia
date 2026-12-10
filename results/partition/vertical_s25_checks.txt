@@ -1,22 +1,29 @@
-[vertical s_jit 25] 1024 settings
+[vertical s_jit 25] 2048 settings
 
-1. Centre independence (parameters outside the first, hand-centred box; 6 searched):
-   0 outside: n =    2, all four signs 100.0%
-   1 outside: n =   18, all four signs  94.4%
-   2 outside: n =  104, all four signs  95.2%
-   3 outside: n =  254, all four signs  97.6%
-   4 outside: n =  326, all four signs  96.0%
-   5 outside: n =  256, all four signs  98.0%
-   6 outside: n =   64, all four signs  96.9%
-   far (5 or 6 of 6 outside): n = 320, all four signs 97.8%
-   near (at most 2 outside):        n = 124, all four signs 95.2%
+1. Center independence (parameters outside the first, hand-centered box; 6 searched):
+   0 outside: n =    2, all four signs  50.0%
+   1 outside: n =   24, all four signs  70.8%
+   2 outside: n =  145, all four signs  88.3%
+   3 outside: n =  437, all four signs  92.9%
+   4 outside: n =  683, all four signs  93.4%
+   5 outside: n =  577, all four signs  97.2%
+   6 outside: n =  180, all four signs  97.2%
+   far (5 or 6 of 6 outside): n = 757, all four signs 97.2%
+   near (at most 2 outside):        n = 171, all four signs 85.4%
 
-2. Settings lacking a group difference: 2
-   #647: ability_mean 0.52, ability_sd 0.97, reliance_mean 0.56, reliance_sd 3.98, unreliability_mean 1.41, unreliability_sd 1.56 -> RT gap +1036 ms, accuracy gap -0.014
-   #775: ability_mean 0.57, ability_sd 0.16, reliance_mean 2.23, reliance_sd 2.82, unreliability_mean 2.22, unreliability_sd 4.02 -> RT gap +1220 ms, accuracy gap -0.002
+2. Settings lacking a group difference: 9
+   #103: ability_mean 0.83, ability_sd 0.45, reliance_mean 1.83, reliance_sd 1.97, unreliability_mean 1.82, unreliability_sd 2.39 -> RT gap +654 ms, accuracy gap -0.003
+   #286: ability_mean 3.37, ability_sd 4.25, reliance_mean 0.58, reliance_sd 0.41, unreliability_mean 1.10, unreliability_sd 0.81 -> RT gap +121 ms, accuracy gap -0.001
+   #455: ability_mean 0.66, ability_sd 1.54, reliance_mean 2.61, reliance_sd 2.81, unreliability_mean 1.57, unreliability_sd 0.75 -> RT gap +612 ms, accuracy gap -0.013
+   #647: ability_mean 0.52, ability_sd 0.97, reliance_mean 0.56, reliance_sd 3.98, unreliability_mean 1.41, unreliability_sd 1.56 -> RT gap +649 ms, accuracy gap -0.008
+   #747: ability_mean 2.74, ability_sd 0.91, reliance_mean 0.07, reliance_sd 0.09, unreliability_mean 4.69, unreliability_sd 0.98 -> RT gap +77 ms, accuracy gap -0.001
+   #775: ability_mean 0.57, ability_sd 0.16, reliance_mean 2.23, reliance_sd 2.82, unreliability_mean 2.22, unreliability_sd 4.02 -> RT gap +801 ms, accuracy gap -0.011
+   #807: ability_mean 0.67, ability_sd 2.06, reliance_mean 1.29, reliance_sd 0.65, unreliability_mean 1.44, unreliability_sd 0.38 -> RT gap +284 ms, accuracy gap -0.016
+   #847: ability_mean 1.57, ability_sd 0.63, reliance_mean 1.55, reliance_sd 0.47, unreliability_mean 1.67, unreliability_sd 0.31 -> RT gap +368 ms, accuracy gap -0.021
+   #918: ability_mean 4.36, ability_sd 3.56, reliance_mean 1.26, reliance_sd 2.75, unreliability_mean 1.07, unreliability_sd 0.00 -> RT gap +296 ms, accuracy gap -0.009
 
-3. Kay-pattern settings with both b within Kay +/- 2 SE (aph [-352, -44], ctl [159, 455] ms): 20 of 992
-   their b_ctl: median +169 (range +160 to +187); b_aph median -118; RT gap median 742 ms (Kay 513)
+3. Kay-pattern settings with both b within Kay +/- 2 SE (aph [-358, -38], ctl [149, 465] ms): 342 of 1926
+   their b_ctl: median +161 (range +149 to +224); b_aph median -123; RT gap median 669 ms (Kay 513)
 
-4. Settings without the aphantasia correlation (r >= 0): 20; their ability_sd at most 0.40
-   Settings without the controls' correlation (r <= 0): 10; their unreliability_mean at least 6.48
+4. Settings without the aphantasia correlation (r >= 0): 59; their ability_sd at most 1.01
+   Settings without the controls' correlation (r <= 0): 59; their unreliability_mean at least 1.07

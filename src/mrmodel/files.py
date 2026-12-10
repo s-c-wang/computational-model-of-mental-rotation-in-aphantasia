@@ -18,17 +18,20 @@ import pandas as pd
 
 
 def write_text(path, text):
+    """UTF-8 text with LF line endings, ending in a newline."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8", newline="\n")
 
 
 def write_csv(df, path, index=False):
+    """A table with LF line endings; floats as their shortest exact text."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=index, lineterminator="\n")
 
 
 def write_json(obj, path, compact=False):
+    """JSON, indented unless compact, written by write_text."""
     write_text(path, json.dumps(obj, separators=(",", ":")) if compact else json.dumps(obj, indent=2))
 
 

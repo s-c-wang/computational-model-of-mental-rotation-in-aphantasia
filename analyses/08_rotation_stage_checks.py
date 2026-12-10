@@ -1,5 +1,5 @@
 """
-08_rotation_stage_checks.py -- three checks of the shared rotation stage (Model: the rotation stage; seconds).
+08_rotation_stage_checks.py -- three checks of the shared rotation stage (Model: the rotation stage; under a minute).
 
   1. The error factor k(theta) weights 100 and 150 deg a little differently, so it can move the window correlations:
      for each of the 1000 simulated experiments, the change from the comparison stage alone to the rotation stage

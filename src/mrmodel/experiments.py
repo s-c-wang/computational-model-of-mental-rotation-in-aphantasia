@@ -27,7 +27,6 @@ from scipy import stats as sps
 from . import banks, kay_data, rotation_stage
 from .population import GROUPS, simulate_group
 
-KAY_N = {"aphantasia": 91, "control": 107}
 ANGLES = kay_data.ANGLES
 WIN = [ANGLES.index(a) for a in kay_data.WINDOW]          # the columns of 100 and 150 deg
 SHORT = {"aphantasia": "aph", "control": "ctl"}
@@ -49,7 +48,7 @@ def _one_experiment(rep):
     rng = np.random.default_rng(SEED0 + rep)
     out = {}
     for g in GROUPS:
-        subs = simulate_group(g, _BANK, _S_JIT, _SETTING, ANGLES, KAY_N[g], rng)
+        subs = simulate_group(g, _BANK, _S_JIT, _SETTING, ANGLES, kay_data.KAY_N[g], rng)
         out[g] = (np.array([[s["by_angle"][a]["rt"] for a in ANGLES] for s in subs], float),
                   np.array([[s["by_angle"][a]["acc"] for a in ANGLES] for s in subs], float))
     return out
@@ -64,10 +63,12 @@ def simulate(bank_path, s_jit, setting, reps, workers=None):
 def raw_key(bank_path, s_jit, setting, reps):
     """What a saved simulation was made from: the bank's content hash, the level, the setting, the count and seeds."""
     return {"bank_sha256": hashlib.sha256(Path(bank_path).read_bytes()).hexdigest(), "s_jit": int(s_jit),
-            "setting": setting.as_dict(), "reps": int(reps), "seed0": SEED0, "n": KAY_N}
+            "setting": setting.as_dict(), "reps": int(reps), "seed0": SEED0, "n": kay_data.KAY_N}
 
 
 def save_raw(path, raw, key):
+    """Save the comparison stage of every experiment (each group's RT and accuracy), with `key`, the inputs that
+    made it (load_raw checks it)."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(path, key=json.dumps(key), **{f"{v}_{g}": np.stack([r[g][j] for r in raw])
                                                        for g in GROUPS for j, v in enumerate(("rt", "acc"))})

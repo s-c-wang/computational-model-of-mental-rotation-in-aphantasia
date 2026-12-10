@@ -1,6 +1,6 @@
 """
-09_ablation.py -- where the within-group correlations come from (Results: the ablation table; about 2 h on 8 cores):
-across the 1024 settings of the s_jit 25 partition, each source of individual differences removed in turn (its
+09_ablation.py -- where the within-group correlations come from (Results: the ablation table; about 4.5 h on 8 cores):
+across the 2048 settings of the s_jit 25 partition, each source of individual differences removed in turn (its
 spread at 0, everyone at the population's actual mean), 500 participants per group.
 
 Writes results/ablation/vertical_s25.csv (one row per setting and variant) and vertical_s25.txt (the table).

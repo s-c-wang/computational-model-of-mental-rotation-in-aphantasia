@@ -1,34 +1,20 @@
 """
-rotation_stage.py -- the shared rotation stage: what the comparison stage leaves out, added to each simulated
-participant's mean correct RT and accuracy at each angle, the same way for both groups.
+rotation_stage.py -- the shared rotation stage, added to each simulated participant's mean correct RT and accuracy at
+each angle, the same way for both groups:
 
     RT~(theta)  = RT(theta) + psi_j rho0 + phi_j rho theta
     acc~(theta) = 1 - k(theta) (1 - acc(theta)),        k(theta) = k0 + k1 theta
 
-rho (ms/deg) is the time to rotate and rho0 (ms) the time spent outside the comparison stage; psi_j and phi_j are
-participant j's own factors on these two times, drawn independently, each TN(1, s; [0, inf)) divided by its mean so
-that it is exactly mean-one; k(theta) is the error factor, by which every participant's error rate at angle theta is
-multiplied.
-
-The constants come from Kay et al.'s group-level data only, never from the correlations:
-    rho      the mean over the two groups of (Kay's slope of RT over angle - the comparison stage's)
-    rho0     the mean over groups and angles of (Kay's RT - the comparison stage's RT - rho theta)
-    k0, k1   least squares on Kay's 8 group-mean accuracies (2 groups x 4 angles); k0 in [0, 1], k1 in [0, 0.05]
-    s_psi, s_phi   the TN scales whose between-participant RT SDs best match Kay's at 0 deg and in the 100-150 deg
-             window (both groups; a grid of 0.01)
-The paper reports the factors' SDs, sigma_psi = SD(psi) and sigma_phi = SD(phi).
-
-Two consequences carry the paper's argument: the group differences in RT pass through unchanged (rho, rho0 are shared
-and psi, phi mean-one), and so does b = r(RT, accuracy) SD(RT), which psi and phi only dilute by adding RT spread
-unrelated to accuracy. The accuracy difference at each angle is the comparison stage's times k(theta) > 0.
-
-The checks of the stage's two simplifications (one independent factor each for rho and rho0; no trial-to-trial
-rotation-time variability) are at the end.
+rho (ms/deg) is the time to rotate and rho0 (ms) the time outside the comparison stage; psi_j and phi_j are
+participant j's own factors on these two times (independent, mean one); k(theta) multiplies every participant's error
+rate at angle theta. The constants are fitted to Kay et al.'s group means and between-participant RT SDs, never to
+their correlations (fit_constants, fit_spreads). The checks of the stage's simplifications are at the end.
 """
 import numpy as np
 from scipy import stats as sps
 from scipy.optimize import least_squares
 
+from .kay_data import KAY_FIGURES
 from .stats import trunc_normal
 
 K_BOUNDS = ((0.0, 1.0), (0.0, 0.05))            # k0, k1
@@ -81,8 +67,10 @@ def _slope(angles, y):
 
 def fit_constants(model_rt, model_acc, kay, angles):
     """rho, rho0, k0, k1 from group means: model_rt / model_acc = {group: the comparison stage's group means at
-    `angles`, over the simulated experiments}; kay = kay_data.summary(). Also acc_rmse, the root-mean-square misfit
-    over Kay's 8 group-mean accuracies."""
+    `angles`, over the simulated experiments}; kay = kay_data.summary(). rho is the mean over the two groups of (Kay's
+    slope of RT over angle - the comparison stage's); rho0 the mean over groups and angles of (Kay's RT - the
+    comparison stage's RT - rho theta); k0 in [0, 1] and k1 in [0, 0.05] a least-squares fit to Kay's 8 group-mean
+    accuracies (2 groups x 4 angles). Also acc_rmse, the root-mean-square misfit over those 8."""
     th = np.asarray(angles, float)
     rho = float(np.mean([_slope(th, kay["groups"][g]["rt_by_angle"]) - _slope(th, model_rt[g]) for g in model_rt]))
     rho0 = float(np.mean([np.mean(np.asarray(kay["groups"][g]["rt_by_angle"]) - np.asarray(model_rt[g]) - rho * th)
@@ -99,9 +87,10 @@ def fit_constants(model_rt, model_acc, kay, angles):
 
 def fit_spreads(raw_var, kay, rho, rho0, window=(100, 150)):
     """The TN scales (s_psi, s_phi), one pair for both groups, whose between-participant RT SDs best match Kay's at
-    0 deg and in the window (least squares over the four). raw_var = {group: (variance of the comparison stage's RT at
-    0 deg, variance of its window mean)}. The observed variance at 0 deg is the raw one + SD(psi)^2 rho0^2, in the
-    window also + SD(phi)^2 (rho mean(window))^2. Returns (s_psi, s_phi, {group: (fitted SD at 0 deg, in the window)})."""
+    0 deg and in the window (least squares over the four, on a grid of 0.01). raw_var = {group: (variance of the
+    comparison stage's RT at 0 deg, variance of its window mean)}. The observed variance at 0 deg is the raw one +
+    SD(psi)^2 rho0^2, in the window also + SD(phi)^2 (rho mean(window))^2. Returns (s_psi, s_phi, {group: (fitted SD
+    at 0 deg, in the window)})."""
     v = np.array([factor_sd(s) ** 2 for s in SPREAD_GRID])
     cw = rho * float(np.mean(window))
     loss = np.zeros((SPREAD_GRID.size, SPREAD_GRID.size))
@@ -118,7 +107,7 @@ def fit_spreads(raw_var, kay, rho, rho0, window=(100, 150)):
 
 # ------------------------------------------------------------------------------------- checks of the simplifications
 PH_SD_180 = 0.33                  # s: rotation-time SD at 180 deg (Provost & Heathcote, 2015)
-TRIALS_PER_ANGLE = 24             # Kay et al.'s design: 12 figures x same / mirror
+TRIALS_PER_ANGLE = 2 * KAY_FIGURES   # Kay et al.'s design: each figure once as same and once as mirror
 
 
 def rt0_slope_correlation(rt, angles=(0, 50, 100, 150)):

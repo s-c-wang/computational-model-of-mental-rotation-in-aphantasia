@@ -49,7 +49,8 @@ def main():
     args = ap.parse_args()
     out_dir = banks.BANK_DIR if args.replace else banks.BANK_DIR / "rebuilt"
     for model in args.models:
-        print(f"[{model}] building {len(banks.LEVELS[model])} levels x 42 figures x {2 * banks.N_EACH} trials", flush=True)
+        print(f"[{model}] building {len(banks.LEVELS[model])} levels x 42 figures x {2 * banks.N_EACH} trials",
+              flush=True)
         bank, rows = banks.build(model, workers=args.workers)
         old_path = banks.path_for(model)
         if not args.replace and old_path.exists():

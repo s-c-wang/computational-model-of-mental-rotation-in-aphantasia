@@ -1,7 +1,7 @@
 """
 06_kay_tests.py -- Kay et al.'s tests of the group differences on their data (a check against what they report) and on
 each of the 1000 simulated experiments (kay_speed_spread), whether each experiment reproduces each of their outcomes,
-and the size tests (Results: Tables 4 and 5; a minute).
+and the size tests (Results: Tables 4 and 5; under a minute).
 
 Writes results/kay_tests/vertical_s25_tests.csv (every statistic and outcome per experiment), _size_tests.csv and
 _report.txt.
@@ -59,7 +59,7 @@ def main():
     L = [f"[{tag}] Kay et al.'s (2024) tests of the group differences, applied to each simulated experiment", "",
          "Check on Kay et al.'s data (recomputed | reported):"]
     for dv in ("rt", "acc"):
-        rep = kay_tests.KAY_REPORTED[dv]
+        rep = kay_data.KAY_REPORTED[dv]
         for eff in ("group", "angle", "interaction"):
             F, eta = rep[eff]
             L.append(f"   {dv:3s} {eff:11s} F {kay_row[f'{dv}_{eff}_F']:7.2f} | {F:7.2f}   partial eta2 "

@@ -4,8 +4,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# The frozen results under their old names (copied from tag preprint-2026-11 of the authors' working repository;
-# converted by tools/convert_freeze.py and checked by tools/verify_rerun.py; not part of the release)
+# Local copies of the frozen results behind the first preprint, under their old names (not part of the release; the
+# checks against them are in tag v1-nov2026)
 /results/z_axis_yaw/
 /results/iso_yaw/
 /results/paper/

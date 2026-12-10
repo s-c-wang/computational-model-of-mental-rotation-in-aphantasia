@@ -9,7 +9,7 @@ The model is compared with the Shepard–Metzler task of
 > https://doi.org/10.1016/j.concog.2024.103694
 
 Their per-participant summary sheet is in their OSF deposit, reached through the link in their paper. It comes with no
-licence, so it is not redistributed here. To run the steps that use it:
+license, so it is not redistributed here. To run the steps that use it:
 
 1. Download `Shepard-Metzler Task Data.xlsx` from the deposit.
 2. Place it at `data/external/kay2024/Shepard-Metzler Task Data.xlsx` (the folder is ignored by git).
@@ -21,13 +21,13 @@ licence, so it is not redistributed here. To run the steps that use it:
 
 The sheet holds, per participant, sex, age, VVIQ score, and mean correct RT and accuracy at 0, 50, 100 and 150 degrees;
 there are no trial-level data. `src/mrmodel/kay_data.py` applies Kay et al.'s exclusions (overall accuracy below 50%;
-VVIQ ≤ 32 for aphantasia, > 32 for controls), giving their analysed N of 91 and 107.
+VVIQ ≤ 32 for aphantasia, > 32 for controls), giving their analyzed N of 91 and 107.
 
 Nothing in `results/` or `tests/` holds Kay et al.'s per-participant values: the results contain group-level statistics
-only (of the kind their paper reports), and the regression tests pin the per-participant values by SHA-256 digests.
+only (of the kind their paper reports), and the tests check group-level numbers.
 
 Without the file, the steps that need it are skipped (`run.py`, the tests): the selection, the simulated experiments'
-rotation stage and statistics, Kay et al.'s tests, detection, the rotation-stage checks, and Figure 2's panels.
+rotation stage and statistics, Kay et al.'s tests, detection, the rotation-stage checks, and Figure 2.
 
 ## The cube figures: `data/stimuli/gk_stimuli.json`
 
@@ -39,8 +39,9 @@ Our reconstruction of the 48 figures of
 Ganis and Kievit published images of their figures; this file describes each figure's geometry (the number of cubes in
 each arm and each arm's direction) and its "different" partner, so that the model can pose and compare the figures in
 3-D. The file's notes give the rule for which figures are used and the evidence for each exclusion;
-`tests/test_stimuli.py` checks the geometric part of it (which figures are achiral, and that every used figure's
-partner is its mirror image). Released under CC BY 4.0, like Ganis and Kievit's stimulus set.
+`tests/test_stimuli.py` checks the part about shapes (which figures can be rotated to match their own mirror image,
+and that every used figure's partner is its mirror image). Released under CC BY 4.0, like Ganis and Kievit's stimulus
+set.
 
 ## Results
 

@@ -1,12 +1,12 @@
-Ablation across the partition: 1024 settings, M = 500 per group, comparison stage, Pearson r over 100-150 deg; median [10th, 90th percentile] across settings. A removed source of individual differences has spread 0 and everyone at the population's actual mean.
+Ablation across the partition: 2048 settings, M = 500 per group, comparison stage, Pearson r over 100-150 deg; median [10th, 90th percentile] across settings. A removed source of individual differences has spread 0 and everyone at the population's actual mean.
 
 aphantasia:
-   all                                      r -0.58 [-0.72, -0.11]
-   without ability variation                r -0.02 [-0.08, +0.04]   change +0.55 [+0.10, +0.72]   sign differs from all in 34.0%
+   all                                      r -0.58 [-0.72, -0.09]
+   without ability variation                r +0.01 [-0.05, +0.06]   change +0.58 [+0.09, +0.74]   sign differs from all in 56.8%
 
 control:
-   all                                      r +0.36 [+0.13, +0.53]
-   without reliance variation               r +0.31 [+0.01, +0.51]   change -0.05 [-0.20, +0.07]   sign differs from all in 7.7%
-   without unreliability variation          r +0.18 [+0.04, +0.33]   change -0.17 [-0.34, +0.02]   sign differs from all in 5.4%
-   without either visual-route variation    r +0.01 [-0.05, +0.07]   change -0.34 [-0.53, -0.12]   sign differs from all in 41.8%
-   without ability variation                r +0.39 [+0.14, +0.59]   change +0.03 [-0.06, +0.13]   sign differs from all in 1.4%
+   all                                      r +0.42 [+0.20, +0.58]
+   without reliance variation               r +0.36 [+0.02, +0.48]   change -0.08 [-0.29, +0.03]   sign differs from all in 5.5%
+   without unreliability variation          r +0.34 [+0.04, +0.51]   change -0.08 [-0.21, +0.02]   sign differs from all in 4.6%
+   without either visual-route variation    r -0.01 [-0.13, +0.06]   change -0.44 [-0.58, -0.27]   sign differs from all in 54.4%
+   without ability variation                r +0.59 [+0.37, +0.68]   change +0.13 [-0.00, +0.33]   sign differs from all in 3.2%

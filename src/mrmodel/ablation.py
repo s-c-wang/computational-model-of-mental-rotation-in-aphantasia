@@ -12,6 +12,7 @@ import numpy as np
 from scipy.stats import truncnorm
 
 from . import banks, criteria
+from .kay_data import WINDOW
 from .population import PARAMETERS, Setting, simulate_group
 
 # (name, spreads set to 0, groups it applies to). Reliance and unreliability exist only in controls.
@@ -58,7 +59,7 @@ def task(t):
     sid, params, variant, group, n, seed = t
     removed = dict((v[0], v[1]) for v in VARIANTS)[variant]
     setting = Setting.from_params(variant_params(params, removed))
-    subs = simulate_group(group, _BANK, _S_JIT, setting, criteria.WINDOW, n, np.random.default_rng(seed))
+    subs = simulate_group(group, _BANK, _S_JIT, setting, WINDOW, n, np.random.default_rng(seed))
     return sid, variant, group, criteria.r(subs), criteria.b(subs)
 
 
