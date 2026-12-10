@@ -57,4 +57,8 @@ Code: MIT (LICENSE). Results, figures and our reconstruction of the cube figures
 
 ## Citation
 
-See CITATION.cff.
+See CITATION.cff. The code and results are archived on Zenodo:
+
+- all versions: https://doi.org/10.5281/zenodo.25069196
+- version 2 (December 2026 preprint): https://doi.org/10.5281/zenodo.25069255
+- version 1 (November 2026 preprint): https://doi.org/10.5281/zenodo.25069197

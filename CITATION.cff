@@ -2,6 +2,18 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper."
 title: "A computational model of mental rotation in aphantasia: code and results"
 version: 2.0.0
+date-released: 2026-12-10
+doi: 10.5281/zenodo.25069196
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25069196
+    description: "Zenodo, all versions"
+  - type: doi
+    value: 10.5281/zenodo.25069255
+    description: "Zenodo, version 2 (December 2026 preprint)"
+  - type: doi
+    value: 10.5281/zenodo.25069197
+    description: "Zenodo, version 1 (November 2026 preprint)"
 license: MIT
 repository-code: "https://github.com/s-c-wang/computational-model-of-mental-rotation-in-aphantasia"
 authors:
